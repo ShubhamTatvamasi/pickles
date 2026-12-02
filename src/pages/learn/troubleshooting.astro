@@ -1,0 +1,155 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+const toc = [
+  { id: 'cloudy', label: 'Cloudy brine' },
+  { id: 'kahm', label: 'White film' },
+  { id: 'mold', label: 'Fuzzy mold' },
+  { id: 'soft', label: 'Soft pickles' },
+  { id: 'hollow', label: 'Hollow centres' },
+  { id: 'colour', label: 'Pink or black brine' },
+  { id: 'fizz', label: 'Too much fizz' },
+  { id: 'bitter', label: 'Bitterness' },
+  { id: 'slime', label: 'Slimy texture' },
+];
+---
+
+<ArticleLayout
+  title="Cloudy, Soft, Moldy, Fizzy"
+  subtitle="A field guide to things that go wrong in the jar."
+  description="Diagnose common pickle problems: cloudy brine, kahm yeast, mold, soft pickles, hollow pickles, pink brine and excessive fizz."
+  category="Safety"
+  readingTime="7 min"
+  accent="#a63a5a"
+  slug="troubleshooting"
+  toc={toc}
+>
+  <p class="lede">
+    Most pickle problems are visible before they are dangerous. The skill is telling the
+    harmless ones from the batch-enders. This guide covers the usual suspects, what causes
+    them, and what to do.
+  </p>
+
+  <Callout type="safety" label="The override">
+    <p>
+      If the jar smells putrid, has fuzzy mold, a bulging lid, a slimy texture or a pink or
+      black brine, discard it. No amount of rinsing makes it safe. When in doubt, throw it
+      out.
+    </p>
+  </Callout>
+
+  <h2 id="cloudy">Cloudy brine</h2>
+  <p>
+    A cloudy brine is usually normal. It is dead lactic acid bacteria, yeast and suspended
+    vegetable matter. In a fermented pickle, cloudiness often appears after the first week and
+    settles as a sediment. It is not a sign of spoilage if the smell is sour and the vegetables
+    are firm.
+  </p>
+  <p>
+    Cloudiness that arrives with a bad smell, a slimy surface or soft vegetables is a different
+    story. In a vinegar pickle, cloudiness can come from table salt with anti-caking agents or
+    from minerals in hard water. It is harmless but unattractive. Use pickling salt and soft
+    water next time.
+  </p>
+
+  <h2 id="kahm">White film (kahm yeast)</h2>
+  <p>
+    Kahm yeast is a thin, flat, white or cream-coloured film on the surface of a ferment. It
+    often appears when the brine is exposed to air or the temperature is warm. It is harmless,
+    though it can taste bitter and smell yeasty.
+  </p>
+  <p>
+    Skim it off with a clean spoon, press the vegetables back under the brine, and continue.
+    If the film is fuzzy, raised, coloured or extends below the surface, treat it as mold and
+    discard the batch.
+  </p>
+
+  <h2 id="mold">Fuzzy mold</h2>
+  <p>
+    Fuzzy mold is not salvageable. The visible growth is only the fruiting body; the mould’s
+    filaments and potential mycotoxins can spread through the brine and the food. Do not skim
+    it off and eat the rest.
+  </p>
+  <p>
+    Discard the contents, clean the jar thoroughly, and review your process: keep the
+    vegetables submerged, use a clean weight, lower the temperature, and check the salt
+    concentration. Mold is usually a sign that oxygen or contaminants got in.
+  </p>
+
+  <h2 id="soft">Soft pickles</h2>
+  <p>
+    Soft pickles are usually caused by one of five things: cucumbers that were too old, a
+    fermentation that ran too warm, cucumbers that were not kept under the brine, too little
+    salt, or the blossom end left on. Enzymes and the wrong microbes soften the pectin, and
+    once that happens, you cannot reverse it.
+  </p>
+  <p>
+    Prevent it with fresh cucumbers, a 1/16-inch slice off the blossom end, cool fermentation
+    (18–22 °C), a weight, and a tannin leaf. Calcium chloride can help. If the pickles are
+    already soft but smell fine, they are safe to eat, just disappointing. Use them in relish
+    or soup.
+  </p>
+
+  <h2 id="hollow">Hollow centres</h2>
+  <p>
+    Hollow cucumbers are usually an agricultural problem, not a fermentation problem. Rapid
+    growth, irregular watering or certain varieties can produce empty centres. They are safe
+    to eat but poor for pickling because they collapse. Choose firm, heavy cucumbers of a
+    pickling variety and avoid oversized fruit.
+  </p>
+
+  <h2 id="colour">Pink or black brine</h2>
+  <p>
+    A pink brine is a warning sign. It can indicate the growth of certain spoilage yeasts or
+    bacteria, and it is not a normal colour for a vegetable ferment. A black brine or black
+    spots on the vegetables can indicate mould or a reaction with metal. Discard the batch.
+  </p>
+  <p>
+    Some colour changes are normal: garlic can turn blue-green in acid, and red cabbage can
+    turn blue. Those are pigment reactions, not spoilage. The difference is that the brine
+    itself should not turn pink or black.
+  </p>
+
+  <h2 id="fizz">Too much fizz</h2>
+  <p>
+    Carbon dioxide is a normal product of fermentation. A gentle fizz when you open the jar, or
+    bubbles rising through the brine, is expected. Kimchi and kovászos uborka can be quite
+    lively. Burp the jar daily to release pressure.
+  </p>
+  <p>
+    Excessive pressure, a bulging lid, or liquid that spurts out when opened can indicate a
+    spoiled batch, especially in a low-acid food. If the jar is also slimy, smelly or cloudy
+    in a bad way, discard it. If it is a known fermented pickle and everything else looks and
+    smells right, release the pressure, refrigerate, and proceed with caution.
+  </p>
+
+  <h2 id="bitter">Bitterness</h2>
+  <p>
+    Bitterness can come from cucumber skins, over-aged spices, old mustard powder, too much
+    fenugreek or a long fermentation. It is not usually a safety issue, but it can make a batch
+    unpleasant. Trim skins, use fresh spices, and taste early.
+  </p>
+  <p>
+    Kahm yeast can also leave a bitter taste. Skim it early and keep the brine surface clean.
+  </p>
+
+  <h2 id="slime">Slimy texture</h2>
+  <p>
+    A slightly slippery surface on a fermented vegetable can be normal, especially with okra.
+    But a thick, ropey or foul-smelling slime is a sign of spoilage. Discard the batch.
+  </p>
+  <p>
+    In vinegar pickles, sliminess often means the brine was too weak or the jar was kept too
+    warm. Check the vinegar concentration and refrigerate.
+  </p>
+
+  <div slot="sources">
+    <ul>
+      <li><a href="https://nchfp.uga.edu/how/ferment/recipes/dill-pickles" rel="noopener">NCHFP: Causes and possible solutions for problems with fermented pickles</a> — soft, cloudy, mold and scum.</li>
+      <li><a href="https://extension.oregonstate.edu/catalog/pnw-355-pickling-vegetables" rel="noopener">Oregon State University Extension: Pickling vegetables</a> — salt, vinegar and spoilage.</li>
+      <li><a href="https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/pickling" rel="noopener">University of Minnesota Extension: Pickling produce</a> — acidity and safety.</li>
+      <li><a href="https://www.cdc.gov/botulism/consumer.html" rel="noopener">CDC: Home-canned foods and botulism</a> — when to discard.</li>
+    </ul>
+  </div>
+</ArticleLayout>

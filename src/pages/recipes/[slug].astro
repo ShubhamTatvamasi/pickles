@@ -1,0 +1,549 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Callout from '../../components/Callout.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+import PrintButton from '../../components/PrintButton.svelte';
+import { allRecipes, relatedRecipes } from '../../data/recipes';
+import { getPickle } from '../../data/pickles';
+import { url } from '../../lib/site';
+import type { RecipeMethod } from '../../data/recipe-types';
+
+export function getStaticPaths() {
+  return allRecipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe } }));
+}
+
+const { recipe } = Astro.props;
+
+const related = relatedRecipes(recipe, 3);
+const atlasEntry = recipe.pickleSlug ? getPickle(recipe.pickleSlug) : null;
+
+const methodAccent: Record<RecipeMethod, string> = {
+  Fermented: '#d9e24f',
+  Vinegar: '#cf4a2d',
+  Oil: '#e0a03a',
+  Sugar: '#a63a5a',
+  Salt: '#6f9c92',
+};
+const accent = methodAccent[recipe.method];
+
+const flatIngredients = recipe.ingredients.flatMap((g) => g.items);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: recipe.title,
+  description: recipe.intro,
+  author: { '@type': 'Person', name: 'Shubham Tatvamasi' },
+  datePublished: '2026-12-02',
+  recipeYield: recipe.yield,
+  prepTime: recipe.prepTime,
+  cookTime: recipe.cookTime,
+  totalTime: recipe.schemaTotalTime,
+  recipeCategory: recipe.method,
+  recipeCuisine: recipe.cuisine,
+  keywords: recipe.tags.join(', '),
+  recipeIngredient: flatIngredients,
+  recipeInstructions: recipe.steps.map((step) => ({
+    '@type': 'HowToStep',
+    name: step.title,
+    text: step.text,
+  })),
+};
+---
+
+<Layout title={recipe.title} description={recipe.subtitle} type="article" jsonld={jsonld}>
+  <header class="recipe-head" style={`--accent:${accent}`}>
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Recipes', href: '/recipes/' }, { label: recipe.title }]} />
+      <div class="head-grid">
+        <div>
+          <div class="head-tags">
+            <span class="tag tag--solid">{recipe.method}</span>
+            <span class="tag">{recipe.difficulty}</span>
+            <span class="tag">{recipe.cuisine}</span>
+          </div>
+          <h1>{recipe.title}</h1>
+          <p class="subtitle">{recipe.subtitle}</p>
+          <p class="intro">{recipe.intro}</p>
+        </div>
+        <aside class="meta-card">
+          <dl>
+            <div><dt>Active</dt><dd>{recipe.activeTime}</dd></div>
+            <div><dt>Total</dt><dd>{recipe.totalTime}</dd></div>
+            <div><dt>Yield</dt><dd>{recipe.yield}</dd></div>
+            <div><dt>Effort</dt><dd>{recipe.difficulty}</dd></div>
+          </dl>
+          <div class="no-print"><PrintButton client:visible /></div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="container recipe-body">
+    <main class="recipe-main">
+      <Callout type="tip" label="Why it works">
+        <p>{recipe.whyItWorks}</p>
+      </Callout>
+
+      <section class="print-block">
+        <div class="section-label">
+          <h2>Ingredients</h2>
+          <span class="mono">{recipe.yield}</span>
+        </div>
+        {recipe.ingredients.map((group) => (
+          <div class="ing-group">
+            {group.heading && <h3>{group.heading}</h3>}
+            <ul class="ing-list">
+              {group.items.map((item) => (
+                <li>
+                  <span class="box" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section class="print-block">
+        <div class="section-label">
+          <h2>Method</h2>
+          <span class="mono">{recipe.activeTime} active</span>
+        </div>
+        <ol class="steps">
+          {recipe.steps.map((step, i) => (
+            <li>
+              <span class="step-no">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="print-block">
+        <h2 class="sub-head">Notes from the kitchen</h2>
+        <ul class="notes">
+          {recipe.notes.map((note) => <li>{note}</li>)}
+        </ul>
+      </section>
+
+      {recipe.variations && recipe.variations.length > 0 && (
+        <section class="print-block">
+          <h2 class="sub-head">Variations</h2>
+          <ul class="notes">
+            {recipe.variations.map((v) => <li>{v}</li>)}
+          </ul>
+        </section>
+      )}
+
+      {recipe.safety && (
+        <div class="print-block">
+          <Callout type="safety">
+            <p>{recipe.safety}</p>
+          </Callout>
+        </div>
+      )}
+    </main>
+
+    <aside class="recipe-side">
+      <div class="side-card">
+        <p class="side-label">Equipment</p>
+        <ul>
+          {recipe.equipment.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <p class="side-label">Storage</p>
+        <p>{recipe.storage}</p>
+      </div>
+
+      <div class="side-card">
+        <p class="side-label">Tags</p>
+        <p class="side-tags">{recipe.tags.map((tag) => <span class="tag">{tag}</span>)}</p>
+      </div>
+
+      {atlasEntry && (
+        <a class="side-atlas" href={url(`/atlas/${atlasEntry.slug}/`)}>
+          <span class="mono">In the atlas</span>
+          <strong>{atlasEntry.name}</strong>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
+
+      <a class="side-back" href={url('/learn/safety/')}>Safety guide →</a>
+      <a class="side-back" href={url('/recipes/')}>← All recipes</a>
+    </aside>
+  </div>
+
+  <section class="section related">
+    <div class="container">
+      <div class="related-head">
+        <h2 class="h2">Next jar.</h2>
+        <a class="link-arrow" href={url('/recipes/')}>All recipes</a>
+      </div>
+      <div class="related-grid">
+        {related.map((r, i) => <RecipeCard recipe={r} index={i + 1} />)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .recipe-head {
+    padding-block: 2rem clamp(2rem, 4vw, 3rem);
+    border-bottom: 1.5px solid var(--ink);
+    background:
+      radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 42%),
+      linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, var(--paper)), var(--paper));
+  }
+
+  .head-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .head-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    max-width: 18ch;
+  }
+
+  .subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    color: var(--ink-soft);
+    margin: 0.8rem 0 1rem;
+    max-width: 46ch;
+  }
+
+  .intro {
+    max-width: 64ch;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .meta-card {
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    padding: 1rem;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .meta-card dl {
+    margin: 0 0 0.9rem;
+  }
+
+  .meta-card dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .meta-card dl div:last-child {
+    border-bottom: 0;
+  }
+
+  .meta-card dt {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .meta-card dd {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .recipe-body {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .recipe-main section {
+    margin-bottom: 2.6rem;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-label h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  .section-label .mono {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  .ing-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .ing-group h3 {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--chili);
+    margin-bottom: 0.5rem;
+  }
+
+  .ing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ing-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.93rem;
+    margin: 0;
+  }
+
+  .box {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--ink);
+    margin-top: 0.28rem;
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  .step-no {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--chili);
+    padding-top: 0.25rem;
+  }
+
+  .steps h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .steps p {
+    margin: 0;
+    max-width: 66ch;
+    font-size: 0.96rem;
+  }
+
+  .sub-head {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .notes {
+    max-width: 68ch;
+    padding-left: 1.1rem;
+  }
+
+  .notes li {
+    margin-bottom: 0.6rem;
+  }
+
+  .recipe-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .side-card {
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    padding: 0.95rem 1rem;
+  }
+
+  .side-label {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.5rem;
+  }
+
+  .side-card ul {
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 0.82rem;
+  }
+
+  .side-card li {
+    margin-bottom: 0.25rem;
+  }
+
+  .side-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .side-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .side-atlas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border: 1.5px solid var(--ink);
+    background: var(--acid);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .side-atlas .mono {
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .side-atlas strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+
+  .side-back {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding: 0.4rem 0;
+  }
+
+  .side-back:hover {
+    color: var(--chili);
+  }
+
+  .related {
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .related-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .related-head h2 {
+    font-size: 2.2rem;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  @media print {
+    .recipe-head {
+      background: #fff;
+      border-bottom: 0;
+    }
+
+    .head-grid,
+    .recipe-body {
+      display: block;
+    }
+
+    .meta-card {
+      box-shadow: none;
+      margin-top: 1rem;
+    }
+
+    .recipe-side {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .related {
+      display: none;
+    }
+
+    .recipe-main section {
+      break-inside: avoid;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .head-grid {
+      grid-template-columns: 1fr 290px;
+      gap: 3rem;
+    }
+
+    .recipe-body {
+      grid-template-columns: minmax(0, 720px) 290px;
+      justify-content: space-between;
+      gap: 3.5rem;
+    }
+
+    .recipe-side {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      align-self: start;
+    }
+  }
+</style>

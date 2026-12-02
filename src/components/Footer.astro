@@ -1,0 +1,151 @@
+---
+import { SITE, url } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href={url('/')} class="footer-logo" >
+          {SITE.name}<span class="dot">.</span>
+        </a>
+        <p class="footer-tag">
+          A field guide to the pickled world.<br />
+          Salt, acid, time, and the people who figured it out.
+        </p>
+        <p class="mono footer-est">VOL. 01 · {year}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Explore">
+        <h2 class="footer-head">Explore</h2>
+        <a href={url('/atlas/')}>The atlas</a>
+        <a href={url('/recipes/')}>Recipes</a>
+        <a href={url('/tools/')}>Brine calculator</a>
+        <a href={url('/tools/#match')}>Find your pickle</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Learn">
+        <h2 class="footer-head">Learn</h2>
+        <a href={url('/learn/science/')}>The science</a>
+        <a href={url('/learn/history/')}>The history</a>
+        <a href={url('/learn/safety/')}>Safety first</a>
+        <a href={url('/learn/troubleshooting/')}>Troubleshooting</a>
+        <a href={url('/learn/glossary/')}>Glossary</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Project">
+        <h2 class="footer-head">Project</h2>
+        <a href={url('/about/')}>About & method</a>
+        <a href={url('/sources/')}>Sources</a>
+        <a href={url('/rss.xml')}>RSS</a>
+        <a href={SITE.repo} rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="small">
+        © {year} {SITE.author}. Text and illustrations by the project. Built with Astro + Svelte,
+        deployed by GitHub Actions.
+      </p>
+      <p class="small footer-note">
+        Pickling is a science. Use tested recipes and follow the safety notes. This site is
+        educational, not medical advice.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(3rem, 7vw, 6rem);
+    background: var(--brine);
+    color: var(--cream);
+    border-top: 2px solid var(--brine-deep);
+    padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+  }
+
+  .footer-top {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 760;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+    color: var(--acid);
+  }
+
+  .dot {
+    color: var(--chili);
+  }
+
+  .footer-tag {
+    margin-top: 1.2rem;
+    color: #cfe0d5;
+    max-width: 34ch;
+    line-height: 1.5;
+  }
+
+  .footer-est {
+    margin-top: 1.6rem;
+    color: #8fb3a2;
+    letter-spacing: 0.12em;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer-head {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-col a {
+    color: #e6efe8;
+    text-decoration: none;
+    font-size: 0.92rem;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+  }
+
+  .footer-col a:hover {
+    border-bottom-color: var(--acid);
+  }
+
+  .footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #2f5a48;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    justify-content: space-between;
+    color: #9bb8a9;
+  }
+
+  .footer-note {
+    max-width: 52ch;
+  }
+
+  @media (min-width: 700px) {
+    .footer-top {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

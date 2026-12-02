@@ -1,0 +1,405 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { articles } from '../../data/learn';
+import { url } from '../../lib/site';
+
+const featured = articles[0];
+const rest = articles.slice(1);
+---
+
+<Layout
+  title="Learn"
+  description="Eight deep guides to pickling: the science, history, safety rules, methods, equipment, troubleshooting, health and culture."
+>
+  <PageHeader
+    eyebrow={`${articles.length} guides · field notes`}
+    title="The Pickle School"
+    lede="The jar is the easy part. These guides cover what is happening inside it, how pickling shaped the world, and how to keep your batch safe without turning it into a chemistry exam."
+    accent="#6f9c92"
+    crumbs={[{ label: 'Learn' }]}
+  >
+    <p slot="aside" class="mono head-note">
+      Start with the science. Then read the safety guide before you make anything fermented.
+    </p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container">
+      <a class="feature" href={url(`/learn/${featured.slug}/`)}>
+        <div class="feature__copy">
+          <span class="tag tag--solid">{featured.category}</span>
+          <span class="feature__no">Guide 01</span>
+          <h2>{featured.title}</h2>
+          <p>{featured.subtitle}</p>
+          <span class="feature__meta">{featured.readingTime} read ↗</span>
+        </div>
+        <div class="feature__art" aria-hidden="true">
+          <div class="orb orb--1"></div>
+          <div class="orb orb--2"></div>
+          <div class="orb orb--3"></div>
+          <span class="formula">C<sub>3</sub>H<sub>6</sub>O<sub>3</sub></span>
+          <span class="formula-label">lactic acid</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="guides-head">
+        <h2 class="h2">The full<br />syllabus.</h2>
+        <p class="mono">{articles.length} essays · no ads · sources listed</p>
+      </div>
+      <div class="guide-grid">
+        {rest.map((article, i) => (
+          <a class="guide" href={url(`/learn/${article.slug}/`)}>
+            <div class="guide__top">
+              <span class="tag">{article.category}</span>
+              <span class="guide__no">{String(i + 2).padStart(2, '0')}</span>
+            </div>
+            <h3>{article.title}</h3>
+            <p>{article.subtitle}</p>
+            <span class="guide__meta">{article.readingTime} read ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section rules">
+    <div class="container">
+      <div class="rules-grid">
+        <div>
+          <p class="eyebrow">The five rules</p>
+          <h2 class="h2">If you remember<br />nothing else.</h2>
+          <p class="rules-lede">
+            These are the non-negotiables from the safety guide. Everything else is style.
+          </p>
+          <a class="btn btn--primary" href={url('/learn/safety/')}>Read the safety guide</a>
+        </div>
+        <ol class="rules-list">
+          <li><span>01</span><p><strong>Use 5% vinegar.</strong> Do not dilute it to taste.</p></li>
+          <li><span>02</span><p><strong>Keep ferments submerged.</strong> Oxygen is the enemy.</p></li>
+          <li><span>03</span><p><strong>Salt by weight.</strong> Cups lie; grams do not.</p></li>
+          <li><span>04</span><p><strong>Water-bath high-acid, pressure-can low-acid.</strong> Never swap.</p></li>
+          <li><span>05</span><p><strong>When in doubt, throw it out.</strong> Botulism does not taste bad.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="ref-strip">
+        <div>
+          <h2>Need a definition?</h2>
+          <p>Brine, kahm, nukadoko, pectin, LAB, equilibrium pH: the vocabulary in one place.</p>
+        </div>
+        <a class="btn" href={url('/learn/glossary/')}>Open the glossary →</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .head-note {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.62rem;
+    max-width: 34ch;
+  }
+
+  .feature {
+    display: grid;
+    gap: 0;
+    border: 2px solid var(--ink);
+    background: var(--paper-raised);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 7px 7px 0 var(--ink);
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+
+  .feature:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+
+  .feature__copy {
+    padding: clamp(1.4rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .feature__no {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 0.8rem;
+  }
+
+  .feature h2 {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 0.96;
+    max-width: 16ch;
+  }
+
+  .feature__copy p {
+    color: var(--ink-soft);
+    max-width: 44ch;
+    margin: 0;
+  }
+
+  .feature__meta {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .feature__art {
+    position: relative;
+    min-height: 260px;
+    background: var(--brine);
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--acid);
+    opacity: 0.6;
+  }
+
+  .orb--1 {
+    width: 210px;
+    height: 210px;
+    top: 20px;
+    left: 20px;
+  }
+
+  .orb--2 {
+    width: 140px;
+    height: 140px;
+    bottom: -30px;
+    right: 30px;
+    background: color-mix(in srgb, var(--acid) 30%, transparent);
+  }
+
+  .orb--3 {
+    width: 60px;
+    height: 60px;
+    top: 40px;
+    right: 80px;
+    background: var(--chili);
+    border-color: var(--chili);
+  }
+
+  .formula {
+    position: absolute;
+    bottom: 26px;
+    left: 26px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    color: var(--acid);
+  }
+
+  .formula sub {
+    font-size: 0.5em;
+  }
+
+  .formula-label {
+    position: absolute;
+    bottom: 18px;
+    left: 28px;
+    transform: translateY(100%);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9bb8a9;
+  }
+
+  .guides-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .guides-head .mono {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.6rem;
+  }
+
+  .guide-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.2rem;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 240px;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
+  }
+
+  .guide:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+    background: var(--acid);
+  }
+
+  .guide__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .guide__no {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--ink-faint);
+  }
+
+  .guide h3 {
+    font-size: 1.45rem;
+    line-height: 1.02;
+    margin-top: 0.3rem;
+  }
+
+  .guide p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .guide:hover p {
+    color: var(--ink);
+  }
+
+  .guide__meta {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(23, 35, 28, 0.22);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .rules {
+    background: var(--brine);
+    color: var(--cream);
+  }
+
+  .rules-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .rules :global(.eyebrow) {
+    color: var(--acid);
+  }
+
+  .rules h2 {
+    margin: 0.6rem 0 1rem;
+  }
+
+  .rules-lede {
+    color: #cfe0d5;
+    max-width: 40ch;
+  }
+
+  .rules :global(.btn--primary) {
+    margin-top: 0.6rem;
+  }
+
+  .rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid #2f5a48;
+  }
+
+  .rules-list li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #2f5a48;
+    margin: 0;
+  }
+
+  .rules-list span {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--acid);
+    padding-top: 0.2rem;
+  }
+
+  .rules-list p {
+    margin: 0;
+    color: #dbe8df;
+    font-size: 0.95rem;
+  }
+
+  .rules-list strong {
+    color: var(--cream);
+  }
+
+  .ref-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.4rem 1.5rem;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    flex-wrap: wrap;
+  }
+
+  .ref-strip h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .ref-strip p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  @media (min-width: 860px) {
+    .feature {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .feature__art {
+      min-height: 380px;
+    }
+
+    .rules-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+</style>

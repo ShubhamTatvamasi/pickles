@@ -1,0 +1,158 @@
+---
+import { NAV, SITE, url } from '../lib/site';
+import MobileNav from './MobileNav.svelte';
+
+const path = Astro.url.pathname.replace(/^\/pickles/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href.replace(/\/$/, '') + '/');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={url('/')} >
+      <svg class="brand__mark" viewBox="0 0 40 48" aria-hidden="true">
+        <rect x="7" y="2" width="26" height="6" rx="1.5" fill="currentColor" />
+        <rect x="10" y="8" width="20" height="3" rx="1" fill="currentColor" />
+        <path
+          d="M9 13h22v27a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V13Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+        />
+        <path d="M11 24h18v16a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V24Z" fill="#d9e24f" />
+        <path d="M18 17v22M23 19v19" stroke="#123c2e" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="15" cy="34" r="1.2" fill="#123c2e" />
+        <circle cx="25" cy="31" r="1" fill="#123c2e" />
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">{SITE.name}</span>
+        <span class="brand__sub">{SITE.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a href={url(item.href)} class:list={{ 'is-active': isActive(item.href) }} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--primary btn--sm" href={url('/atlas/')}>Explore the atlas <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <MobileNav client:load nav={NAV.map((n) => ({ ...n, href: url(n.href) }))} current={Astro.url.pathname} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    background: var(--paper);
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ink);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand__mark {
+    width: 31px;
+    height: 40px;
+    color: var(--ink);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 760;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'SOFT' 20, 'WONK' 1;
+  }
+
+  .brand__sub {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 3px;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 1.6rem;
+    margin-left: auto;
+  }
+
+  .desktop-nav a {
+    position: relative;
+    font-size: 0.88rem;
+    font-weight: 550;
+    text-decoration: none;
+    padding: 0.3rem 0;
+    color: var(--ink-soft);
+  }
+
+  .desktop-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 2px;
+    background: var(--chili);
+    transition: right 0.2s var(--ease);
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a.is-active {
+    color: var(--ink);
+  }
+
+  .desktop-nav a:hover::after,
+  .desktop-nav a.is-active::after {
+    right: 0;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  @media (min-width: 940px) {
+    .desktop-nav,
+    .header-cta {
+      display: flex;
+    }
+    .header-cta {
+      margin-left: 0;
+    }
+  }
+</style>

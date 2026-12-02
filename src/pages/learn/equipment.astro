@@ -1,0 +1,138 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+const toc = [
+  { id: 'jars', label: 'Jars and lids' },
+  { id: 'crocks', label: 'Crock or jar?' },
+  { id: 'weights', label: 'Weights and airlocks' },
+  { id: 'scale', label: 'The scale' },
+  { id: 'ph', label: 'pH meters' },
+  { id: 'canner', label: 'Canners and thermometers' },
+  { id: 'skip', label: 'What you can skip' },
+];
+---
+
+<ArticleLayout
+  title="The Pickle Kit"
+  subtitle="What you actually need, what you can improvise, and what to skip."
+  description="Jars, crocks, weights, airlocks, pH meters and canners: a practical equipment guide for beginning and experienced picklers."
+  category="Craft"
+  readingTime="6 min"
+  accent="#c9a227"
+  slug="equipment"
+  toc={toc}
+>
+  <p class="lede">
+    Pickling equipment has a low ceiling. A scale, a jar, something to keep the vegetables
+    under the brine, and a cool place will get you through most of this site. The rest is
+    convenience, not capability.
+  </p>
+
+  <h2 id="jars">Jars and lids</h2>
+  <p>
+    Glass is the default because it is inert, easy to clean and does not react with acid. Mason
+    jars with two-piece lids are the home standard: the band holds the flat lid, and the lid’s
+    sealing compound creates a vacuum after processing. Wide-mouth jars are easier to pack and
+    clean. Flip-top jars with rubber gaskets, such as Fido or Le Parfait, work well for
+    fermentation and look good on a shelf.
+  </p>
+  <p>
+    Avoid recycled jars that were not designed for canning. They may not withstand the heat,
+    and their lids may not seal. If you are water-bath processing, use jars and lids in good
+    condition, with no chips or dents on the sealing surface. Do not reuse flat lids for
+    canning; the sealing compound is designed for one use.
+  </p>
+
+  <h2 id="crocks">Crock or jar?</h2>
+  <p>
+    A ceramic crock is traditional for large batches of sauerkraut, kimchi and pickles. It
+    holds volume, blocks light and stays cool. The important requirements are food-safe glaze,
+    no lead, and a shape that lets you weight the contents under the brine. A large glass jar
+    does the same job and lets you watch the fermentation. For most home cooks, a jar is
+    enough.
+  </p>
+  <p>
+    Do not use unglazed pottery, aluminium, copper or chipped enamel for acidic brines. They
+    can react with acid and leave off-flavours or metals in the food. Stainless steel is fine
+    for pots and utensils, but not for long-term storage of acidic brine.
+  </p>
+
+  <h2 id="weights">Weights and airlocks</h2>
+  <p>
+    The single most useful accessory is a weight that keeps the vegetables below the brine.
+    Glass weights, ceramic discs, food-grade plastic followers and even a small sealed bag of
+    brine all work. The goal is simple: no vegetable should be exposed to air.
+  </p>
+  <p>
+    An airlock lets carbon dioxide escape while keeping oxygen out. It is not required. A
+    cloth cover secured with a band works for many home ferments, as long as you check daily
+    and skim any surface growth. An airlock reduces attention, not risk.
+  </p>
+  <Callout type="tip">
+    <p>
+      A clean glass jar filled with water makes a good weight for a wide jar. A cabbage leaf
+      folded over the top of sauerkraut keeps small shreds from floating up.
+    </p>
+  </Callout>
+
+  <h2 id="scale">The scale</h2>
+  <p>
+    Buy a digital kitchen scale that reads in grams and has a 1 g resolution. Salt ratios,
+    especially for fermentation, are weight-based. A cup of fine salt, a cup of kosher salt and
+    a cup of flaky salt are three different amounts. A scale removes the guesswork and makes
+    recipes repeatable.
+  </p>
+  <p>
+    A scale also helps with yield and jar sizing. Knowing that you have 1.8 kg of cucumbers
+    tells you how much brine to make and how many jars to prepare.
+  </p>
+
+  <h2 id="ph">pH meters</h2>
+  <p>
+    A pH meter is not essential for a beginner following tested recipes, but it is the only
+    way to know the actual acidity of your ferment. Look for a meter with 0.01 resolution and
+    a calibration solution. Calibrate before each session, store the probe wet, and measure a
+    sample of brine plus a blended piece of the vegetable for a more accurate reading.
+  </p>
+  <p>
+    pH strips are cheap and better than nothing, but colour interpretation is subjective and
+    the resolution is coarse. Do not use a strip to justify a shortcut.
+  </p>
+
+  <h2 id="canner">Canners and thermometers</h2>
+  <p>
+    A boiling-water canner is a large pot with a lid and a rack that keeps jars off the bottom.
+    Any deep stockpot with a rack can work if the jars are covered by at least 2.5 cm of water
+    and the pot can maintain a rolling boil. A pressure canner is a different tool, for
+    low-acid foods. It has a gauge or weight and a locking lid. Do not improvise a pressure
+    canner from a pressure cooker unless the manufacturer specifies it for canning.
+  </p>
+  <p>
+    A thermometer is useful for fermentation temperature and for the low-temperature
+    pasteurization of pickles (180–185 °F). An instant-read thermometer is fine; a candy
+    thermometer that can stay in the pot is better for long processes.
+  </p>
+
+  <h2 id="skip">What you can skip</h2>
+  <p>
+    You do not need a dedicated fermentation crock, a vacuum sealer, an electric fermenter, a
+    pickle crisper or a special pickling spice blend. Calcium chloride can improve crunch, but
+    fresh cucumbers, cool temperatures and a tannin leaf do most of the work. A fancy jar is
+    nice; a clean jar is necessary.
+  </p>
+  <p>
+    The best investment after a scale is a notebook. Write down the weight of the vegetables,
+    the salt, the temperature and the date. Pickling improves fastest when you can compare one
+    batch to the next.
+  </p>
+
+  <div slot="sources">
+    <ul>
+      <li><a href="https://nchfp.uga.edu/" rel="noopener">National Center for Home Food Preservation</a> — suitable containers, covers and weights.</li>
+      <li><a href="https://extension.oregonstate.edu/catalog/pnw-355-pickling-vegetables" rel="noopener">Oregon State University Extension: Pickling vegetables</a> — equipment and ingredients.</li>
+      <li><a href="https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/348/348-594/348-594.html" rel="noopener">Virginia Tech Extension: Boiling water bath canning</a> — canner setup.</li>
+      <li><a href="https://extension.umn.edu/food-safety-basics/boiling-atmospheric-and-pressure-canning" rel="noopener">University of Minnesota Extension: Canning methods</a> — water bath vs pressure.</li>
+    </ul>
+  </div>
+</ArticleLayout>

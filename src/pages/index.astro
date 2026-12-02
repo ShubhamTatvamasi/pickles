@@ -1,0 +1,821 @@
+---
+import Layout from '../layouts/Layout.astro';
+import JarArt from '../components/JarArt.astro';
+import PickleCard from '../components/PickleCard.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import MethodIcon from '../components/MethodIcon.astro';
+import { allPickles, featuredPickles, regionCounts } from '../data/pickles';
+import { allRecipes, featuredRecipes } from '../data/recipes';
+import { articles } from '../data/learn';
+import { METHOD_STYLES, REGION_BLURBS, url } from '../lib/site';
+
+const methodCounts = METHOD_STYLES.map((method) => ({
+  method,
+  count: allPickles.filter((p) => p.methods.includes(method)).length,
+})).filter((m) => ['Fermented', 'Vinegar', 'Salt', 'Oil'].includes(m.method));
+
+const marqueeNames = allPickles.slice(0, 26).map((p) => p.name);
+
+const guides = articles.filter((a) => a.featured).slice(0, 3);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Brine — The Pickle Atlas',
+  description: 'A field guide to 53 pickles from eight regions, with the science, safety and recipes behind them.',
+  url: `${Astro.site}${url('/')}`,
+  hasPart: featuredPickles.map((p) => ({
+    '@type': 'Thing',
+    name: p.name,
+    url: `${Astro.site}${url(`/atlas/${p.slug}/`)}`,
+  })),
+};
+---
+
+<Layout jsonld={jsonld}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy rise">
+        <p class="eyebrow">A field guide to the pickled world</p>
+        <h1 class="display">The world,<br /><span class="highlight">in brine.</span></h1>
+        <p class="lede">
+          Pickles are how humans turned a harvest into a season, and a season into a year.
+          This is a deep atlas of the techniques, cultures, microbes and recipes behind them,
+          from Tigris Valley cucumbers to twenty-first-century koolickles.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href={url('/atlas/')}>Explore 53 pickles <span aria-hidden="true">→</span></a>
+          <a class="btn" href={url('/recipes/')}>Start pickling</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Pickles</dt><dd>{allPickles.length}</dd></div>
+          <div><dt>Regions</dt><dd>{regionCounts.length}</dd></div>
+          <div><dt>Recipes</dt><dd>{allRecipes.length}</dd></div>
+          <div><dt>Years</dt><dd>4,000</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage rise-2" aria-hidden="true">
+        <div class="stage-grid"></div>
+        <span class="stamp">EST.<br />2400<br />BCE</span>
+        <div class="stage-jar">
+          <JarArt color="#d9e24f" accent="#2f5a3a" form="spear" label="BRINE" />
+        </div>
+        <span class="annotation a1"><b>pH</b> &lt; 4.6</span>
+        <span class="annotation a2"><b>Salt</b> 2–5%</span>
+        <span class="annotation a3"><b>Temp</b> 18–22 °C</span>
+        <span class="annotation a4"><b>Time</b> does the rest</span>
+        <span class="stage-caption">Fig. 1 — a controlled ecosystem</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[...marqueeNames, ...marqueeNames].map((name) => (
+        <span class="marquee__item">{name} <i>✳</i></span>
+      ))}
+    </div>
+  </div>
+
+  <section class="section--tight section">
+    <div class="container">
+      <div class="intro-split">
+        <h2 class="h2">Salt, acid, time.<br />And a little patience.</h2>
+        <div>
+          <p class="lede">
+            Every pickle on earth is a variation on the same trick: make the environment
+            hostile to spoilage, then let the right microbes, or the right acid, do the
+            flavor work. The rest is culture.
+          </p>
+          <a class="link-arrow" href={url('/learn/methods/')}>The seven methods</a>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        {methodCounts.map((m, i) => (
+          <a class="method-card" href={url(`/learn/methods/#${m.method.toLowerCase()}`)}>
+            <span class="method-card__no">0{i + 1}</span>
+            <MethodIcon type={m.method as 'Fermented' | 'Vinegar' | 'Salt' | 'Oil'} size={46} />
+            <h3>{m.method}</h3>
+            <p>
+              {m.method === 'Fermented' && 'Salt brine, wild bacteria, and a slow drop in pH. The deepest flavor.'}
+              {m.method === 'Vinegar' && 'Acid does the preserving. Fast, reliable, and bright.'}
+              {m.method === 'Salt' && 'Dry salt or strong brine pulls water out and concentrates the vegetable.'}
+              {m.method === 'Oil' && 'Spices and oil seal the surface. The South Asian approach to preservation.'}
+            </p>
+            <span class="method-card__count">{m.count} in the atlas ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section atlas-preview">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The atlas</p>
+          <h2 class="h2">Fifty-three ways<br />to be sour.</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            Search by region, method, heat or ingredient. Every entry has its story, its
+            technique and a way to eat it.
+          </p>
+          <a class="btn btn--dark" href={url('/atlas/')}>Open the full atlas</a>
+        </div>
+      </div>
+
+      <div class="pickle-grid">
+        {featuredPickles.slice(0, 6).map((pickle, i) => (
+          <PickleCard pickle={pickle} index={i + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section science-band">
+    <div class="container">
+      <div class="science-grid">
+        <div class="science-copy">
+          <p class="eyebrow">The science</p>
+          <h2 class="h2">A jar is a small,<br />controlled ecosystem.</h2>
+          <p>
+            You are not making pickles. You are setting the conditions for a microbial
+            succession, then waiting for the chemistry to catch up. Get the salt and the
+            temperature right, and the good bacteria will crowd out the rest.
+          </p>
+          <a class="link-arrow" href={url('/learn/science/')}>Read the science</a>
+        </div>
+        <div class="science-facts">
+          <div class="fact">
+            <span class="fact__num">4.6</span>
+            <div>
+              <h3>The pH line</h3>
+              <p>Below 4.6, <i>Clostridium botulinum</i> cannot grow. That single number shapes every safe pickle recipe.</p>
+            </div>
+          </div>
+          <div class="fact">
+            <span class="fact__num">2%</span>
+            <div>
+              <h3>The salt baseline</h3>
+              <p>Two percent salt by weight is the modern standard for sauerkraut and many brined vegetables.</p>
+            </div>
+          </div>
+          <div class="fact">
+            <span class="fact__num">18–22</span>
+            <div>
+              <h3>The sweet spot</h3>
+              <p>Most lactic fermentations move fastest at room temperature, without the softening that comes above 24 °C.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Eight regions</p>
+          <h2 class="h2">A passport<br />in vinegar.</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            The same technology, refracted through climate, trade and religion. Start
+            with a region, then follow the jars.
+          </p>
+        </div>
+      </div>
+
+      <div class="region-grid">
+        {regionCounts.map(({ region, count }, i) => (
+          <a class="region-card" href={`${url('/atlas/')}?region=${encodeURIComponent(region)}`}>
+            <span class="region-card__no">R{String(i + 1).padStart(2, '0')}</span>
+            <h3>{region}</h3>
+            <p>{REGION_BLURBS[region]}</p>
+            <div class="region-card__foot">
+              <span>{count} pickles</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section recipes-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">From the test kitchen</p>
+          <h2 class="h2">Start with<br />a jar.</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            Ratios in grams, temperatures in Celsius, and safety notes that assume you
+            would rather keep your pickles than your pride.
+          </p>
+          <a class="btn" href={url('/recipes/')}>All {allRecipes.length} recipes</a>
+        </div>
+      </div>
+
+      <div class="recipe-grid">
+        {featuredRecipes.slice(0, 3).map((recipe, i) => (
+          <RecipeCard recipe={recipe} index={i + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="guides-head">
+        <div>
+          <p class="eyebrow">The guides</p>
+          <h2 class="h2">Go deeper.</h2>
+        </div>
+        <a class="link-arrow" href={url('/learn/')}>All guides</a>
+      </div>
+      <div class="guide-grid">
+        {guides.map((guide) => (
+          <a class="guide-card" href={url(`/learn/${guide.slug}/`)}>
+            <span class="tag">{guide.category}</span>
+            <h3>{guide.title}</h3>
+            <p>{guide.subtitle}</p>
+            <span class="mono">{guide.readingTime} read ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="quiz-cta">
+        <div>
+          <p class="eyebrow eyebrow--plain">The pickle finder</p>
+          <h2>Three questions.<br />One pickle.</h2>
+          <p>Tell us how you like to eat, and how much time you have. We will point you at a jar.</p>
+        </div>
+        <a class="btn btn--dark" href={`${url('/tools/')}#match`}>Find your pickle <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* hero */
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .highlight {
+    display: inline-block;
+    background: var(--acid);
+    padding: 0 0.08em 0.02em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transform: rotate(-1deg);
+  }
+
+  .hero .lede {
+    margin-top: 1.5rem;
+    max-width: 56ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 0.8rem 1.8rem;
+    margin: 2.5rem 0 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    width: fit-content;
+  }
+
+  .hero-facts div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hero-facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .hero-facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .hero-stage {
+    position: relative;
+    min-height: 440px;
+    background: var(--brine);
+    border: 2px solid var(--brine-deep);
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .stage-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 253, 246, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 253, 246, 0.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 50%, black, transparent 78%);
+  }
+
+  .stage-jar {
+    position: relative;
+    z-index: 2;
+    width: min(60%, 260px);
+    animation: floaty 7s ease-in-out infinite;
+    filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.35));
+  }
+
+  .stamp {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 3;
+    width: 86px;
+    height: 86px;
+    border: 1.5px solid var(--acid);
+    border-radius: 50%;
+    color: var(--acid);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    transform: rotate(9deg);
+  }
+
+  .annotation {
+    position: absolute;
+    z-index: 3;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.3em 0.5em;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .annotation b {
+    color: #a8331c;
+    font-weight: 700;
+  }
+
+  .a1 {
+    top: 20%;
+    left: 6%;
+    transform: rotate(-3deg);
+  }
+  .a2 {
+    top: 46%;
+    right: 5%;
+    transform: rotate(2deg);
+  }
+  .a3 {
+    bottom: 22%;
+    left: 7%;
+    transform: rotate(2deg);
+  }
+  .a4 {
+    bottom: 9%;
+    right: 6%;
+    transform: rotate(-2deg);
+  }
+
+  .stage-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8fb3a2;
+  }
+
+  /* marquee */
+  .marquee {
+    background: var(--ink);
+    color: var(--paper);
+    border-block: 2px solid var(--ink);
+    overflow: hidden;
+    padding-block: 0.65rem;
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 65s linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee__item {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    white-space: nowrap;
+    padding-inline: 0.9rem;
+    color: #efe9da;
+  }
+
+  .marquee__item i {
+    color: var(--acid);
+    font-style: normal;
+    margin-left: 0.6rem;
+  }
+
+  /* intro + methods */
+  .intro-split {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+
+  .method-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1060px) {
+    .method-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .method-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.2rem;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 250px;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
+  }
+
+  .method-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+    background: var(--acid);
+  }
+
+  .method-card__no {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--ink-faint);
+  }
+
+  .method-card h3 {
+    font-size: 1.7rem;
+    margin-top: 0.4rem;
+  }
+
+  .method-card p {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .method-card:hover p {
+    color: var(--ink);
+  }
+
+  .method-card__count {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(23, 35, 28, 0.25);
+    padding-top: 0.6rem;
+  }
+
+  /* section head */
+  .section-head {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-head__aside {
+    max-width: 44ch;
+  }
+
+  .section-head__aside p {
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  /* atlas preview */
+  .atlas-preview {
+    border-top: 1.5px solid var(--ink);
+    background: linear-gradient(180deg, var(--paper), var(--paper-deep));
+  }
+
+  .pickle-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  }
+
+  /* science */
+  .science-band {
+    background: var(--brine);
+    color: var(--cream);
+  }
+
+  .science-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .science-copy h2 {
+    margin: 0.8rem 0 1.2rem;
+  }
+
+  .science-copy p {
+    color: #cfe0d5;
+    max-width: 48ch;
+  }
+
+  .science-copy :global(.eyebrow) {
+    color: var(--acid);
+  }
+
+  .science-copy :global(.link-arrow) {
+    color: var(--acid);
+    margin-top: 0.5rem;
+  }
+
+  .science-facts {
+    display: grid;
+    gap: 1px;
+    background: #2f5a48;
+    border: 1px solid #2f5a48;
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    align-items: start;
+    background: var(--brine);
+    padding: 1.2rem;
+  }
+
+  .fact__num {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 0.9;
+    color: var(--acid);
+    font-weight: 700;
+  }
+
+  .fact h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .fact p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #b9cfc2;
+  }
+
+  /* regions */
+  .region-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  }
+
+  .region-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 230px;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+
+  .region-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+  }
+
+  .region-card__no {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .region-card h3 {
+    font-size: 1.55rem;
+    margin: 0.5rem 0 0.6rem;
+  }
+
+  .region-card p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+
+  .region-card__foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* recipes */
+  .recipes-band {
+    border-top: 1.5px solid var(--ink);
+    background: var(--paper-deep);
+  }
+
+  .recipe-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+
+  /* guides */
+  .guides-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .guide-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.2rem;
+    border-top: 2px solid var(--ink);
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper-raised);
+    transition: background 0.16s;
+  }
+
+  .guide-card:hover {
+    background: var(--acid);
+  }
+
+  .guide-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .guide-card p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .guide-card:hover p {
+    color: var(--ink);
+  }
+
+  .guide-card .mono {
+    margin-top: auto;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* quiz */
+  .quiz-cta {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.8rem);
+    background: var(--acid);
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .quiz-cta h2 {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    margin: 0.5rem 0;
+  }
+
+  .quiz-cta p {
+    max-width: 48ch;
+    margin: 0;
+  }
+
+  @media (min-width: 820px) {
+    .hero-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3.5rem;
+    }
+
+    .intro-split {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .section-head {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .science-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+
+    .quiz-cta {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-stage {
+      min-height: 360px;
+    }
+
+    .annotation {
+      font-size: 0.52rem;
+    }
+
+    .hero-facts {
+      grid-template-columns: repeat(4, 1fr);
+      width: 100%;
+    }
+
+    .fact {
+      grid-template-columns: 78px 1fr;
+    }
+  }
+</style>

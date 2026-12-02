@@ -1,0 +1,77 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  accent?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+
+const { eyebrow, title, lede, accent = '#d9e24f', crumbs = [] } = Astro.props;
+---
+
+<section class="page-head" style={`--accent:${accent}`}>
+  <div class="container">
+    {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+    <p class="eyebrow">{eyebrow}</p>
+    <div class="head-grid">
+      <h1>{title}</h1>
+      <div class="head-aside">
+        {lede && <p class="lede">{lede}</p>}
+        <slot name="aside" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-head {
+    position: relative;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+  }
+
+  .page-head::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .head-grid {
+    display: grid;
+    gap: 1.2rem 3rem;
+    align-items: end;
+    margin-top: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6.8rem);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    max-width: 12ch;
+  }
+
+  .head-aside {
+    max-width: 52ch;
+  }
+
+  .head-aside :global(.lede) {
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 820px) {
+    .head-grid {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+const toc = [
+  { id: 'probiotics', label: 'Probiotics, with caveats' },
+  { id: 'sodium', label: 'The salt problem' },
+  { id: 'nutrients', label: 'Vitamins and fibre' },
+  { id: 'histamine', label: 'Histamine and digestion' },
+  { id: 'cancer', label: 'The cancer question' },
+  { id: 'vinegar', label: 'Vinegar and blood sugar' },
+  { id: 'careful', label: 'Who should be careful' },
+];
+---
+
+<ArticleLayout
+  title="Pickles, Probiotics and Salt"
+  subtitle="What the science says, and what it does not."
+  description="A measured look at the health effects of pickles: live cultures, sodium, vitamin C, histamine, and the difference between fermented and vinegar pickles."
+  category="Health"
+  readingTime="7 min"
+  accent="#8a9a4a"
+  slug="health"
+  toc={toc}
+>
+  <p class="lede">
+    Pickles have been called a health food, a probiotic, a sodium bomb and a cancer risk,
+    sometimes in the same article. The truth depends on which pickle, how it was made, how
+    much you eat, and what you expect it to do.
+  </p>
+
+  <h2 id="probiotics">Probiotics, with caveats</h2>
+  <p>
+    Raw, fermented pickles contain live lactic acid bacteria. Those bacteria are the reason
+    the pickle is sour, and they are what people mean when they call pickles a probiotic.
+    Sauerkraut, kimchi, fermented dills and other raw ferments can carry millions of live
+    microbes per gram.
+  </p>
+  <p>
+    But “contains live cultures” is not the same as “clinically proven probiotic.” Probiotic
+    effects are strain-specific and dose-specific. The bacteria in a jar of homemade
+    sauerkraut are diverse and variable; a commercial probiotic capsule contains a defined
+    strain at a defined dose. Eating fermented foods is associated with a more diverse gut
+    microbiome in observational studies, but the evidence for specific health outcomes is
+    mixed.
+  </p>
+  <Callout type="note">
+    <p>
+      Vinegar pickles and canned fermented pickles are not probiotic. The heat treatment kills
+      the live cultures. They are still good food; they are just not a source of live
+      microbes.
+    </p>
+  </Callout>
+
+  <h2 id="sodium">The salt problem</h2>
+  <p>
+    Pickles are salty by design. Salt is the preservative. A single large dill pickle can
+    contain several hundred milligrams of sodium, and a small serving of olives or pickled
+    vegetables can add up quickly. For most people, that is fine within a varied diet. For
+    people with hypertension, heart failure or kidney disease, it matters.
+  </p>
+  <p>
+    If you are watching sodium, rinse pickles before eating, use them as a condiment rather
+    than a side dish, and choose vinegar pickles you can dilute or drain. Do not assume that a
+    “natural” or “fermented” pickle is low in salt; it is usually the opposite.
+  </p>
+
+  <h2 id="nutrients">Vitamins and fibre</h2>
+  <p>
+    Pickled vegetables retain fibre, some minerals and some vitamins. Vitamin C is partly
+    lost during storage and processing, but sauerkraut and other ferments can still contribute
+    a meaningful amount, especially if eaten raw. This is one reason fermented cabbage was
+    historically important on long voyages.
+  </p>
+  <p>
+    Pickles are not a multivitamin. They are a condiment that adds flavour, fibre and some
+    micronutrients to a meal. The vegetables you eat fresh still do most of the nutritional
+    work.
+  </p>
+
+  <h2 id="histamine">Histamine and digestion</h2>
+  <p>
+    Fermented foods can contain histamine and other biogenic amines, produced by microbial
+    activity. People with histamine intolerance sometimes react to aged cheese, wine,
+    fermented sausages and fermented vegetables. If you notice flushing, headaches, itching or
+    digestive symptoms after fermented foods, keep a food diary and talk to a clinician.
+  </p>
+  <p>
+    For most people, fermented vegetables are well tolerated. Start with small portions and
+    see how you feel. A sudden large increase in fermented food can cause bloating or loose
+    stools, even in people who tolerate them well.
+  </p>
+
+  <h2 id="cancer">The cancer question</h2>
+  <p>
+    In 1993, the International Agency for Research on Cancer classified “Chinese-style salted
+    vegetables” as possibly carcinogenic to humans (Group 2B), based on an association with
+    nasopharyngeal cancer in parts of Asia. The evidence is about a specific type of
+    long-salted vegetable, not all pickles, and the risk is influenced by how the food is made
+    and how often it is eaten.
+  </p>
+  <p>
+    This does not mean that a dill pickle is dangerous. It means that “pickled vegetable” is a
+    broad category, and that very high intakes of salt-preserved foods are worth moderating.
+    The overall dietary context matters more than any single jar.
+  </p>
+  <Callout type="safety" label="Do not over-read this">
+    <p>
+      The classification is a hazard assessment, not a personal risk estimate. It does not
+      apply equally to every pickle, and it is not a reason to avoid fermented vegetables
+      altogether. It is a reason to treat pickles as a condiment, not a staple.
+    </p>
+  </Callout>
+
+  <h2 id="vinegar">Vinegar and blood sugar</h2>
+  <p>
+    Vinegar has been studied for its effect on post-meal blood glucose. Some trials show a
+    modest reduction when vinegar is taken with a carbohydrate-rich meal, but the effect is
+    small, variable and not a treatment for diabetes. Pickles are not a substitute for
+    medication, and sweet pickles can add sugar that outweighs any benefit.
+  </p>
+  <p>
+    If you have diabetes, use pickles as a flavourful condiment and count any added sugar. Do
+    not use vinegar as a reason to skip medical care.
+  </p>
+
+  <h2 id="careful">Who should be careful</h2>
+  <p>
+    People with hypertension, heart failure or kidney disease should watch sodium. People with
+    histamine intolerance should test fermented foods cautiously. Pregnant people should
+    follow general food-safety advice, avoid unpasteurized products where advised, and choose
+    commercially processed or well-refrigerated pickles. Infants should not be given
+    high-salt foods.
+  </p>
+  <p>
+    If you are immunocompromised, talk to your clinician before eating homemade fermented
+    foods. The risk is low for most people, but it is not zero.
+  </p>
+  <p>
+    The bottom line: pickles are a delicious, culturally important condiment with real
+    nutritional benefits and real limitations. Eat them for flavour, not as medicine.
+  </p>
+
+  <div slot="sources">
+    <ul>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7065269/" rel="noopener">NIH/PMC: Fermented foods, microbiota and health</a> — review of evidence.</li>
+      <li><a href="https://www.who.int/news-room/fact-sheets/detail/cancer" rel="noopener">WHO: Cancer fact sheet</a> — context on risk factors.</li>
+      <li><a href="https://monographs.iarc.who.int/" rel="noopener">IARC Monographs</a> — Chinese-style salted vegetables classification.</li>
+      <li><a href="https://www.hsph.harvard.edu/nutritionsource/salt-and-sodium/" rel="noopener">Harvard T.H. Chan School of Public Health: Salt and sodium</a> — sodium guidance.</li>
+      <li><a href="https://www.cdc.gov/botulism/consumer.html" rel="noopener">CDC: Botulism</a> — food-safety context.</li>
+    </ul>
+  </div>
+</ArticleLayout>

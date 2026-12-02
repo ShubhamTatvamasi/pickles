@@ -1,0 +1,169 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/site';
+
+const groups = [
+  {
+    label: 'A–F',
+    terms: [
+      ['Achar', 'The South Asian family of oil-, salt- and spice-preserved pickles. Also spelled achaar, atchar or acar, depending on the region.'],
+      ['Acid', 'A substance that donates hydrogen ions and lowers pH. In pickling, the important acids are acetic acid (vinegar) and lactic acid (fermentation).'],
+      ['Airlock', 'A one-way valve that lets fermentation gas escape while keeping oxygen out. Useful, not essential.'],
+      ['Alum', 'A traditional firming agent for pickles. It can leave a bitter taste and is largely unnecessary with fresh cucumbers and cool fermentation.'],
+      ['Brine', 'A salt-and-water solution used for fermentation or storage. Strength is best expressed as a percentage of salt by total weight.'],
+      ['Botulism', 'A rare but serious illness caused by the toxin of Clostridium botulinum, which can grow in low-acid, oxygen-free foods. The reason pH 4.6 matters.'],
+      ['Calcium chloride', 'A firming salt that strengthens pectin in pickled vegetables. Use food grade and follow the package rate.'],
+      ['Canning', 'Sealing food in jars and heating it to destroy spoilage organisms. Water bath for high-acid foods, pressure canner for low-acid foods.'],
+      ['Curtido', 'A lightly fermented Salvadoran cabbage pickle, served with pupusas.'],
+      ['Equilibrium pH', 'The final pH of the whole jar after acid has penetrated the food, not just the pH of the liquid. The number that matters for safety.'],
+      ['Fermentation', 'The microbial conversion of sugars into acids, gases and alcohol. In vegetable pickling, lactic acid bacteria do the work.'],
+      ['Firming agent', 'An ingredient that helps keep pickles crisp. Examples: calcium chloride, tannin-rich leaves, alum (older recipes).'],
+    ],
+  },
+  {
+    label: 'G–P',
+    terms: [
+      ['Gherkin', 'A small cucumber used for pickling. The word is used differently in different countries; a cornichon is a very small gherkin.'],
+      ['Headspace', 'The empty space between the food and the lid. It allows for expansion and, in canning, forms the vacuum seal.'],
+      ['Kahm yeast', 'A harmless white film that can form on the surface of a ferment. Skim it off; fuzzy or coloured mold is different.'],
+      ['Kimchi', 'Korean fermented vegetables, most commonly napa cabbage with chili, garlic, ginger and salted seafood. Hundreds of varieties exist.'],
+      ['Koji', 'Rice or another grain inoculated with Aspergillus oryzae, used to make miso, soy sauce, sake and some pickles.'],
+      ['Lactic acid', 'The main acid produced during vegetable fermentation. It gives pickles their clean sourness and lowers pH.'],
+      ['Lactobacillus', 'A genus of lactic acid bacteria central to vegetable fermentation. Lactobacillus plantarum often dominates later stages.'],
+      ['Leuconostoc mesenteroides', 'An early-fermentation bacterium that produces lactic acid, carbon dioxide and aroma compounds.'],
+      ['Miso', 'Fermented soybean paste. Misozuke pickles are made by burying vegetables in miso.'],
+      ['Nukadoko', 'A Japanese rice-bran pickling bed, kept alive and stirred daily.'],
+      ['Osmosis', 'The movement of water across a semi-permeable membrane from low salt concentration to high. Why salt draws water out of vegetables.'],
+      ['Pectin', 'A structural polysaccharide in plant cell walls. Its breakdown is why pickles go soft.'],
+      ['pH', 'A scale from 0 to 14 measuring acidity. Lower is more acidic. Pickles are safely below 4.6.'],
+      ['Pickle', 'A food preserved in brine or acid, or the act of preserving it. In the US, “pickle” usually means a pickled cucumber.'],
+      ['Probiotic', 'Live microorganisms that, when administered in adequate amounts, confer a health benefit. Not every fermented pickle qualifies.'],
+    ],
+  },
+  {
+    label: 'R–Z',
+    terms: [
+      ['Rassol', 'The brine left from pickled cucumbers or sauerkraut, used in Eastern European soups and as a hangover remedy.'],
+      ['Salt ratio', 'The weight of salt as a percentage of the weight of vegetables, water, or both. The basis of reliable fermentation.'],
+      ['Sauerkraut', 'Fermented shredded cabbage, traditionally Central and Eastern European. Usually 2% salt by weight.'],
+      ['Scum', 'Surface growth on a ferment. White film is usually kahm yeast; fuzzy or coloured growth is mold.'],
+      ['Starter', 'A culture added to jump-start fermentation. Not usually needed for vegetable pickles; the vegetables carry their own bacteria.'],
+      ['Tannin', 'A plant polyphenol that can inhibit softening enzymes. Found in grape leaves, oak leaves and blackcurrant leaves.'],
+      ['Tsukemono', 'Japanese pickles, made with salt, rice bran, sake lees, miso, soy sauce, vinegar, koji or other media.'],
+      ['Umami', 'The savoury taste of glutamate and nucleotides. Fermentation increases it, which is why aged pickles taste deeper.'],
+      ['Vinegar', 'A dilute solution of acetic acid, usually 5% for pickling. Do not substitute homemade vinegar of unknown strength.'],
+      ['Water activity', 'A measure of available water for microbial growth. Salt and sugar lower it, which is part of preservation.'],
+      ['Water bath', 'A canning method for high-acid foods, where jars are covered with boiling water for a specified time.'],
+      ['Wild fermentation', 'Fermentation relying on microorganisms naturally present on the food and in the environment, without a commercial starter.'],
+    ],
+  },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'The Brine pickle glossary',
+  hasDefinedTerm: groups.flatMap((g) =>
+    g.terms.map(([name, description]) => ({
+      '@type': 'DefinedTerm',
+      name,
+      description,
+    })),
+  ),
+};
+---
+
+<Layout
+  title="Glossary"
+  description="A working glossary of pickling terms: brine, pH, lactic acid bacteria, kahm yeast, nukadoko, tannins, water activity and more."
+  jsonld={jsonld}
+>
+  <PageHeader
+    eyebrow="Reference · A–Z"
+    title="The Glossary"
+    lede="Pickling has its own vocabulary, borrowed from microbiology, chemistry and a dozen cuisines. Here are the words you will meet on this site, in plain language."
+    accent="#e0a03a"
+    crumbs={[{ label: 'Learn', href: '/learn/' }, { label: 'Glossary' }]}
+  />
+
+  <section class="section">
+    <div class="container glossary">
+      {groups.map((group) => (
+        <section class="gloss-group">
+          <h2>{group.label}</h2>
+          <dl>
+            {group.terms.map(([term, definition]) => (
+              <div class="term">
+                <dt>{term}</dt>
+                <dd>{definition}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <p class="back">
+        <a class="link-arrow" href={url('/learn/')}>Back to the guides</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .glossary {
+    display: grid;
+    gap: 3rem;
+    max-width: 980px;
+  }
+
+  .gloss-group {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .gloss-group h2 {
+    font-size: 2.2rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.4rem;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  .term {
+    display: grid;
+    gap: 0.2rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 620;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .back {
+    text-align: center;
+  }
+
+  @media (min-width: 720px) {
+    .term {
+      grid-template-columns: 220px 1fr;
+      align-items: baseline;
+    }
+  }
+</style>

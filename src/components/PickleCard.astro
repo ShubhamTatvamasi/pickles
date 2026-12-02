@@ -1,0 +1,192 @@
+---
+import JarArt from './JarArt.astro';
+import { url } from '../lib/site';
+import type { Pickle } from '../data/types';
+
+interface Props {
+  pickle: Pickle;
+  index?: number;
+  compact?: boolean;
+}
+
+const { pickle, index, compact = false } = Astro.props;
+const number = index !== undefined ? String(index).padStart(2, '0') : undefined;
+---
+
+<a
+  class:list={['pickle-card', { 'pickle-card--compact': compact }]}
+  href={url(`/atlas/${pickle.slug}/`)}
+  style={`--p-color:${pickle.color};--p-accent:${pickle.accent}`}
+>
+  <div class="pickle-card__art">
+    {number && <span class="pickle-card__no">{number}</span>}
+    <span class="pickle-card__region">{pickle.region}</span>
+    <div class="pickle-card__jar" aria-hidden="true">
+      <JarArt color={pickle.color} accent={pickle.accent} form={pickle.form} label={pickle.methods[0].split(' ')[0].toUpperCase()} />
+    </div>
+  </div>
+  <div class="pickle-card__body">
+    <p class="pickle-card__country">{pickle.country}</p>
+    <h3 class="pickle-card__name">{pickle.name}</h3>
+    {pickle.localName && <p class="pickle-card__local">{pickle.localName}</p>}
+    <p class="pickle-card__summary">{pickle.summary}</p>
+    <div class="pickle-card__foot">
+      <span class="tag">{pickle.methods[0]}</span>
+      <span class="heat" role="img" title={`Heat ${pickle.heat} of 3`} aria-label={`Heat ${pickle.heat} of 3`}>
+        {[0, 1, 2].map((i) => <i class:list={{ on: i < pickle.heat }} />)}
+      </span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .pickle-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+
+  .pickle-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+  }
+
+  .pickle-card__art {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--p-color) 22%, var(--paper-raised)), color-mix(in srgb, var(--p-color) 8%, var(--paper-raised)));
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .pickle-card__art::before {
+    content: '';
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: 18px;
+    height: 1px;
+    background: color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+
+  .pickle-card__jar {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 112px;
+    transform: translateX(-50%);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .pickle-card:hover .pickle-card__jar {
+    transform: translateX(-50%) translateY(-5px) rotate(-2deg);
+  }
+
+  .pickle-card__no {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+
+  .pickle-card__region {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 65%, transparent);
+    max-width: 55%;
+    text-align: right;
+  }
+
+  .pickle-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.95rem 1rem 1rem;
+    flex: 1;
+  }
+
+  .pickle-card__country {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .pickle-card__name {
+    font-size: 1.45rem;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .pickle-card__local {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .pickle-card__summary {
+    margin: 0.35rem 0 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .pickle-card__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .heat {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .heat i {
+    display: block;
+    width: 6px;
+    height: 10px;
+    background: var(--rule);
+    border-radius: 1px;
+  }
+
+  .heat i.on {
+    background: var(--chili);
+  }
+
+  .pickle-card--compact .pickle-card__art {
+    height: 150px;
+  }
+
+  .pickle-card--compact .pickle-card__jar {
+    width: 82px;
+  }
+
+  .pickle-card--compact .pickle-card__name {
+    font-size: 1.2rem;
+  }
+
+  .pickle-card--compact .pickle-card__summary {
+    display: none;
+  }
+</style>

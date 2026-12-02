@@ -1,0 +1,167 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+const toc = [
+  { id: 'salt', label: 'Salt is a water pump' },
+  { id: 'succession', label: 'The microbial succession' },
+  { id: 'ph', label: 'The pH line' },
+  { id: 'crunch', label: 'Why pickles crunch' },
+  { id: 'colour', label: 'Why cucumbers turn olive' },
+  { id: 'flavour', label: 'Where the flavour comes from' },
+];
+---
+
+<ArticleLayout
+  title="What Is Actually Happening in the Jar"
+  subtitle="Osmosis, lactic acid bacteria and the chemistry of sour."
+  description="A practical explanation of the microbiology and chemistry behind pickling: salt, pH, lactic acid bacteria, enzymes, colour change and crunch."
+  category="Science"
+  readingTime="8 min"
+  accent="#d9e24f"
+  slug="science"
+  toc={toc}
+>
+  <p class="lede">
+    A jar of pickles looks passive. It is not. Inside, salt is moving water, bacteria are
+    changing the chemistry, enzymes are softening or firming the vegetable, and pigments are
+    rearranging themselves. You are not adding flavour so much as redirecting a system.
+  </p>
+
+  <h2 id="salt">Salt is a water pump</h2>
+  <p>
+    A cucumber is mostly water, held inside cells with semi-permeable walls. When you cover it
+    in brine, the salt concentration outside is higher than inside. Water moves out of the
+    cucumber to balance the difference. This is osmosis, and it does two useful things: it
+    lowers the water activity of the vegetable, making life harder for spoilage organisms, and
+    it firms the flesh by collapsing the cells slightly.
+  </p>
+  <p>
+    The same logic explains dry salting. Shred cabbage with 2% salt by weight and within
+    minutes it is wet. The salt has pulled water out of the leaves, and that water becomes the
+    brine. You do not need to add liquid at all. This is why sauerkraut and kimchi can be made
+    in a jar with nothing but salt and vegetables.
+  </p>
+  <p>
+    Salt also does something less obvious: it selectively inhibits bacteria. Many spoilage
+    organisms tolerate only modest salt levels. The lactic acid bacteria that make pickles
+    sour are more tolerant, so a salty environment gives them an advantage. That advantage is
+    the foundation of every fermented pickle.
+  </p>
+
+  <h2 id="succession">The microbial succession</h2>
+  <p>
+    Fermentation is not one bacterium. It is a sequence. In a raw vegetable brine, the first
+    organisms to multiply are often <i>Leuconostoc mesenteroides</i>, which produce lactic acid,
+    acetic acid, carbon dioxide and aroma compounds. They work fast, and they lower the pH
+    quickly. As the environment becomes more acidic, they give way to <i>Lactobacillus
+    plantarum</i> and relatives, which produce mostly lactic acid and can tolerate a lower pH.
+  </p>
+  <p>
+    This succession is why a young pickle tastes different from an old one. Early fermentation
+    is lively, slightly fizzy, and complex. Later fermentation is sharper, rounder and more
+    sour. It also explains why temperature matters so much. Cool conditions slow the whole
+    sequence, keeping the vegetable crisp and the flavour mild. Warm conditions speed it up,
+    sometimes past the point where the texture survives.
+  </p>
+  <Callout type="note" label="The practical version">
+    <p>
+      Keep a ferment between 18 and 22 °C for a predictable pace. Below 15 °C it may take
+      weeks longer; above 24 °C the vegetable softens and the brine can turn cloudy and
+      yeasty. A cool cupboard is better than a warm countertop.
+    </p>
+  </Callout>
+
+  <h2 id="ph">The pH line</h2>
+  <p>
+    pH is a measure of acidity. Pure water is around 7. A cucumber is around 5.5. A finished
+    fermented pickle is usually between 3.5 and 4.0. The number that matters for safety is
+    4.6: below it, <i>Clostridium botulinum</i> spores cannot germinate and produce toxin.
+    Above it, in an oxygen-free jar, they can.
+  </p>
+  <p>
+    Vinegar pickles get below 4.6 quickly because you add acid directly. Fermented pickles get
+    there slowly, as bacteria produce lactic acid. This is why fermented pickles must be kept
+    under brine and at the right temperature: you are waiting for the bacteria to do the work,
+    and you need to keep the environment stable until they finish.
+  </p>
+  <p>
+    Acidity also changes texture and colour. Acid firms pectin in the early stages, which is
+    why a quick vinegar pickle can be crisp. Too much acid, or too long in acid, and the
+    pectin breaks down. The balance is a matter of time and concentration, not magic.
+  </p>
+
+  <h2 id="crunch">Why pickles crunch, and why they go soft</h2>
+  <p>
+    Crunch is cell wall structure. The walls are made of cellulose, hemicellulose and pectin.
+    Enzymes in the cucumber, especially pectin methylesterase, can modify that pectin. So can
+    the wrong microbes. Three things protect crunch: fresh cucumbers, cool fermentation, and
+    tannins.
+  </p>
+  <p>
+    Tannins from grape leaves, oak leaves, horseradish or blackcurrant leaves inhibit some of
+    the softening enzymes and add a subtle bitterness. Calcium, naturally present in firm
+    water or added as calcium chloride, strengthens the pectin network. Commercial pickle
+    makers use calcium chloride for exactly this reason. Home cooks can add a grape leaf and
+    keep the temperature down.
+  </p>
+  <p>
+    The blossom end of the cucumber contains enzymes that soften the fruit. Cutting off a
+    thin slice before pickling is not superstition; it removes a concentrated source of
+    those enzymes.
+  </p>
+
+  <h2 id="colour">Why cucumbers turn olive</h2>
+  <p>
+    A fresh cucumber is bright green because of chlorophyll. In acid, chlorophyll loses its
+    magnesium centre and becomes pheophytin, which is olive-brown. That colour change is not a
+    sign of spoilage. It is chemistry. A quick vinegar pickle can stay greener because the
+    acid has less time to work, and blanching or adding a little zinc can preserve colour, but
+    the classic olive-green pickle is the honest result of acid.
+  </p>
+  <p>
+    Other colours come from other pigments. Red cabbage turns blue in alkaline water and pink
+    in acid. Beetroot bleeds betanin, which is why pickled turnips turn magenta. Turmeric
+    gives bread-and-butter pickles their yellow, and red shiso gives shibazuke its purple.
+    Pickle colour is a useful diagnostic: if a brine turns pink or black, that is not a
+    pigment you want.
+  </p>
+
+  <h2 id="flavour">Where the flavour comes from</h2>
+  <p>
+    Lactic acid is the backbone: sharp, clean and slightly sour. But a pickle is not just
+    acid. Garlic produces allicin when crushed, which breaks down into pungent sulfur
+    compounds. Dill seed brings carvone, a herbaceous anise note. Mustard seed brings
+    allyl isothiocyanate, the heat in wasabi and mustard. Black pepper brings piperine.
+    Cloves and cinnamon bring eugenol and cinnamaldehyde, warm and sweet.
+  </p>
+  <p>
+    Fermentation adds another layer: esters, alcohols and volatile acids produced by the
+    bacteria. These are the notes that make a fermented pickle taste more complex than a
+    vinegar pickle. They are also the reason a pickle can smell stronger than it tastes.
+  </p>
+  <p>
+    Salt is the amplifier. It suppresses bitterness, concentrates aroma, and makes sourness
+    feel rounder. This is why a pickle that tastes flat is often under-salted, not
+    under-vinegared.
+  </p>
+
+  <Callout type="tip" label="Try this">
+    <p>
+      Taste a brine at day 2, day 5 and day 10 of a ferment. The difference is not just
+      sourness; it is the shift from <i>Leuconostoc</i> aromas to <i>Lactobacillus</i>
+      sharpness. Once you can taste that shift, you can judge a ferment by flavour instead of
+      by the calendar.
+    </p>
+  </Callout>
+
+  <div slot="sources">
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Pickling" rel="noopener">Wikipedia: Pickling</a> — fermentation succession, pH, history.</li>
+      <li><a href="https://nchfp.uga.edu/how/ferment/recipes/dill-pickles" rel="noopener">National Center for Home Food Preservation: Dill Pickles</a> — tested fermented pickle procedure.</li>
+      <li><a href="https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/pickling" rel="noopener">University of Minnesota Extension: Pickling produce</a> — pH 4.6 and acidification.</li>
+      <li><a href="https://extension.oregonstate.edu/catalog/pnw-355-pickling-vegetables" rel="noopener">Oregon State University Extension: Pickling vegetables</a> — salt, vinegar and firming agents.</li>
+      <li>Harold McGee, <i>On Food and Cooking</i> — enzymes, pectin and fermentation aromas.</li>
+    </ul>
+  </div>
+</ArticleLayout>

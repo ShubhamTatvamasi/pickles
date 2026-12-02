@@ -1,0 +1,142 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+const toc = [
+  { id: 'kimjang', label: 'Kimjang' },
+  { id: 'deli', label: 'The deli counter' },
+  { id: 'achar', label: 'Achar and the sun' },
+  { id: 'winter', label: 'The winter store' },
+  { id: 'japan', label: 'Kyoto’s pickle stalls' },
+  { id: 'festivals', label: 'Festivals and fandom' },
+];
+---
+
+<ArticleLayout
+  title="Kimjang, Delis and Pickle Festivals"
+  subtitle="The social life of a preserved vegetable."
+  description="How pickles build community: Korean kimjang, New York deli culture, Indian achar rituals, Eastern European winter stores and modern pickle festivals."
+  category="Culture"
+  readingTime="8 min"
+  accent="#b04a35"
+  slug="culture"
+  toc={toc}
+>
+  <p class="lede">
+    A pickle is a private thing made in a household, and a public thing traded in markets,
+    argued about online and celebrated at festivals. The same jar that solves a winter
+    problem also carries identity. That is why people care so much about whose kimchi is
+    authentic, or whether a hot dog should have relish or a spear.
+  </p>
+
+  <h2 id="kimjang">Kimjang</h2>
+  <p>
+    In Korea, kimjang is the late-autumn making of kimchi in large batches, traditionally a
+    communal event. Families, neighbours and villages gathered to salt cabbage, prepare the
+    paste and pack jars for the winter. The work was hard, social and repetitive, and it
+    reinforced relationships. The jars, <i>onggi</i>, were buried or kept on rooftop terraces
+    to stay cool.
+  </p>
+  <p>
+    UNESCO inscribed “Gimjang, making and sharing kimchi in the Republic of Korea” on its
+    intangible cultural heritage list in 2013. North Korea’s kimchi-making tradition was
+    inscribed in 2015. The recognition was not about the recipe; it was about the practice,
+    the sharing and the transmission of knowledge between generations.
+  </p>
+  <p>
+    Modern apartments and kimchi refrigerators have changed the logistics, but kimjang still
+    happens. Companies run kimjang events, charities distribute kimchi, and families gather
+    around a pile of cabbage in November. The jar is a schedule as much as a food.
+  </p>
+
+  <h2 id="deli">The deli counter</h2>
+  <p>
+    In New York, the pickle barrel is an immigrant story. Dutch farmers grew cucumbers in
+    Brooklyn in the seventeenth century; Eastern European Jewish immigrants brought the
+    garlic-dill tradition in the late nineteenth and early twentieth centuries. Pickles were
+    sold from barrels on the Lower East Side, eaten with pastrami, and handed out as a free
+    appetiser.
+  </p>
+  <p>
+    The deli pickle is a performance. The barrel, the tongs, the paper cone, the theatrics of
+    a counterman fishing out a half-sour: these are part of the meal. The pickle is also a
+    marker of authenticity, a way for a deli to prove it has not cut corners.
+  </p>
+  <p>
+    The pickleback, a shot of whiskey followed by a shot of pickle brine, is a newer ritual.
+    It began in Brooklyn bars in the 2000s and spread through the cocktail world. It is not
+    traditional in any old sense; it is a modern folk practice, which is how traditions start.
+  </p>
+
+  <h2 id="achar">Achar and the sun</h2>
+  <p>
+    In India, achar is a seasonal ritual as much as a recipe. Summer brings raw mangoes, limes
+    and chilies, and households set aside a day to cut, salt, spice and pack. The jars go into
+    the sun on rooftops and balconies, and the pickle matures over weeks. The work is often
+    shared, and the result is distributed to family and neighbours.
+  </p>
+  <p>
+    Achar is also a commercial and diasporic food. Indian grocery stores sell dozens of
+    brands, and families debate which one tastes closest to home. The pickle travels well,
+    which makes it a comfort food for people living far from the kitchen that made it.
+  </p>
+
+  <h2 id="winter">The winter store</h2>
+  <p>
+    In Poland, Russia, Germany and the Balkans, pickling was a communal autumn activity. Huge
+    crocks of cucumbers, cabbage and tomatoes were packed into cellars and eaten through the
+    winter. The work was practical, but it was also social: neighbours shared recipes, barrels
+    and labour. The pickle was a hedge against hunger and a way to make the dark months
+    taste like summer.
+  </p>
+  <p>
+    That history survives in dishes such as Polish pickle soup, Russian rassolnik, and the
+    pickle-and-vodka pairing. It also survives in the architecture of old houses: cellars,
+    pantries and cold rooms built around the need to store food.
+  </p>
+
+  <h2 id="japan">Kyoto’s pickle stalls</h2>
+  <p>
+    Japanese pickles, <i>tsukemono</i>, are part of the structure of a meal rather than a side
+    thought. They appear at breakfast, in bento, with rice, with drinks and in the tea
+    ceremony. Kyoto’s Nishiki Market is famous for its pickle stalls, where vendors sell
+    everything from salt-pickled cucumbers to sake-lees-cured vegetables.
+  </p>
+  <p>
+    The craft is regional and seasonal. A household might keep a rice-bran bed for years,
+    feeding it and stirring it daily. The pickle is a relationship with a microbial community,
+    and the flavour is a record of that relationship.
+  </p>
+
+  <h2 id="festivals">Festivals and fandom</h2>
+  <p>
+    Pickles have a modern fandom. National Pickle Day is celebrated in the United States on
+    November 14. Pickle festivals draw crowds in cities and small towns, with contests for
+    the best jar, the hottest pepper and the strangest flavour. Social media has turned
+    fermentation into a spectator sport, with creators showing off crocks, pH meters and
+    beautifully lit jars.
+  </p>
+  <p>
+    There is also a quieter culture: the home pickler who makes a few jars a year, the
+    gardener who cannot give away enough cucumbers, the family that still uses a grandmother’s
+    recipe without writing it down. That is where most pickles are actually made, and where
+    the tradition is actually transmitted.
+  </p>
+  <Callout type="tip">
+    <p>
+      If you want to understand a place, eat its pickle. It will tell you what grows there,
+      what the climate is like, what the people had to survive, and what they consider a
+      proper meal.
+    </p>
+  </Callout>
+
+  <div slot="sources">
+    <ul>
+      <li><a href="https://ich.unesco.org/en/RL/gimjang-making-and-sharing-kimchi-in-the-republic-of-korea-00881" rel="noopener">UNESCO: Gimjang, making and sharing kimchi</a> — intangible cultural heritage.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Kimchi" rel="noopener">Wikipedia: Kimchi</a> — history, kimjang and regional varieties.</li>
+      <li><a href="https://www.history.com/articles/pickles-history-timeline" rel="noopener">HISTORY: The Juicy 4,000-Year History of Pickles</a> — New York deli culture.</li>
+      <li><a href="https://www.livehistoryindia.com/story/living-culture/pickle-preserved-by-history" rel="noopener">Live History India: Pickle, Preserved by History</a> — Indian achar traditions.</li>
+      <li><a href="https://www.japan-guide.com/e/e2349.html" rel="noopener">Japan Guide: Tsukemono</a> — Kyoto pickle culture.</li>
+    </ul>
+  </div>
+</ArticleLayout>

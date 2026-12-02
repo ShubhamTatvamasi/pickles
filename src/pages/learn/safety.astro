@@ -1,0 +1,202 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import Callout from '../../components/Callout.astro';
+
+const toc = [
+  { id: 'ph', label: 'The pH 4.6 line' },
+  { id: 'botulism', label: 'What botulism needs' },
+  { id: 'vinegar', label: 'Vinegar rules' },
+  { id: 'salt', label: 'Salt rules' },
+  { id: 'canning', label: 'Boiling water vs pressure' },
+  { id: 'fridge', label: 'Refrigerator pickles' },
+  { id: 'mold', label: 'Mold, kahm and when to bin it' },
+  { id: 'risky', label: 'Oil, garlic, eggs and fish' },
+];
+---
+
+<ArticleLayout
+  title="The Rules That Keep Pickles Safe"
+  subtitle="pH 4.6, botulism, salt ratios and the limits of intuition."
+  description="A clear guide to pickling safety: acidity, salt concentration, water-bath canning, refrigeration, mold versus kahm yeast, and when to throw the batch out."
+  category="Safety"
+  readingTime="10 min"
+  accent="#cf4a2d"
+  slug="safety"
+  toc={toc}
+>
+  <p class="lede">
+    Most pickles are safe by design. The problem is the small number that are not, and the
+    fact that the dangerous ones can look, smell and taste completely normal. This guide is
+    the one to read before you change a ratio, skip a processing step, or decide that a little
+    mold is fine.
+  </p>
+
+  <Callout type="safety" label="The short version">
+    <p>
+      Use tested recipes. Keep fermented vegetables under brine. Use vinegar labelled 5%
+      acidity and do not dilute it. Water-bath only high-acid pickles; pressure-can low-acid
+      foods. Refrigerate refrigerator pickles. Discard anything with fuzzy mold, a bulging lid,
+      a putrid smell or a slimy texture. When in doubt, throw it out.
+    </p>
+  </Callout>
+
+  <h2 id="ph">The pH 4.6 line</h2>
+  <p>
+    Acidity is measured on the pH scale, where lower means more acid. A pH of 4.6 is the
+    dividing line between high-acid and low-acid foods. Below 4.6, the spores of
+    <i>Clostridium botulinum</i> cannot germinate and produce toxin. Above 4.6, in a sealed,
+    oxygen-free container, they can.
+  </p>
+  <p>
+    Most fruits are naturally acidic. Most vegetables are not. Cucumbers, cabbage, carrots,
+    peppers and onions are low-acid foods. To make them safe for room-temperature storage, you
+    must acidify them with vinegar or fermentation until the equilibrium pH is 4.6 or lower.
+    The key word is equilibrium: the acid has to penetrate the food, not just sit in the
+    liquid around it. That is why piece size, packing style and processing time matter.
+  </p>
+  <p>
+    pH strips can give a rough reading, but they are not precise enough for reliable safety
+    decisions. A calibrated pH meter is better. Neither is a substitute for a tested recipe.
+  </p>
+
+  <h2 id="botulism">What botulism needs</h2>
+  <p>
+    <i>Clostridium botulinum</i> is a bacterium that forms spores. The spores are common in
+    soil and on produce. They are not dangerous when they are exposed to oxygen or when the
+    food is acidic. They become dangerous when they land in a low-acid, moist, oxygen-free
+    environment, such as the inside of a sealed jar of vegetables. There they germinate, grow,
+    and produce a neurotoxin.
+  </p>
+  <p>
+    The toxin is destroyed by boiling, but you should never rely on boiling a suspect jar to
+    make it safe. The toxin can be present throughout the food, and the spores can survive
+    ordinary boiling. The correct response to a suspect jar is disposal, not rescue.
+  </p>
+  <p>
+    Symptoms usually begin within 12 to 36 hours, sometimes longer. They include double
+    vision, blurred vision, drooping eyelids, slurred speech, difficulty swallowing, muscle
+    weakness and breathing difficulty. This is a medical emergency. Seek care immediately.
+  </p>
+  <Callout type="safety" label="Do not taste-test">
+    <p>
+      Never taste a jar to see if it is safe. Botulism toxin does not reliably change the
+      colour, smell or taste of food. If a jar is suspect, discard it without opening it, or
+      follow your local health authority’s guidance for safe disposal.
+    </p>
+  </Callout>
+
+  <h2 id="vinegar">Vinegar rules</h2>
+  <p>
+    Use vinegar with a stated acidity of 5%. That is the standard for distilled white and
+    cider vinegar in most supermarkets. Do not use homemade vinegar, rice vinegar of unknown
+    strength, or a “drinking vinegar” for preservation unless a tested recipe specifies it.
+  </p>
+  <p>
+    Do not dilute the vinegar to make the pickle less sour. If you want a milder flavour, add
+    sugar. The ratio of vinegar to water is part of the safety calculation, not a taste
+    preference. For quick-pack pickles, a common safe starting point is at least as much
+    vinegar as water, plus salt. Many tested recipes use a 1:1 ratio.
+  </p>
+  <p>
+    “Quick” or “fresh-pack” pickles are acidified with vinegar and then processed in a boiling
+    water bath, or kept refrigerated. They are not fermented. The acid is doing the preserving
+    from the start, which is why the vinegar concentration matters so much.
+  </p>
+
+  <h2 id="salt">Salt rules</h2>
+  <p>
+    In fermented pickles, salt is a safety ingredient. It inhibits spoilage organisms while
+    allowing lactic acid bacteria to work. Do not reduce it. A typical fermented cucumber
+    brine is 4–6% salt by weight of the water; sauerkraut is usually 2% of the cabbage weight;
+    kimchi salting is often 5–7% before rinsing. These are different because the recipes and
+    the vegetables are different.
+  </p>
+  <p>
+    Use non-iodized pickling or canning salt. Table salt with anti-caking agents can cloud the
+    brine, and iodized salt can affect colour and flavour. Kosher salt is fine if the recipe
+    gives a weight, because brands vary in density. Flaky sea salt is a poor choice for
+    brining because a cup of flakes contains far less salt than a cup of fine crystals.
+  </p>
+  <p>
+    Do not use reduced-sodium salt in fermented pickles or sauerkraut. The sodium chloride
+    concentration is part of the antimicrobial barrier. Potassium chloride substitutes do not
+    behave the same way.
+  </p>
+
+  <h2 id="canning">Boiling water vs pressure</h2>
+  <p>
+    Boiling-water bath canning is for high-acid foods: pickles, relishes, chutneys, fruit and
+    acidified tomatoes. The water reaches 100 °C at sea level, which is enough to kill moulds,
+    yeasts and most bacteria, and the acidity prevents botulism spores from germinating.
+  </p>
+  <p>
+    Pressure canning is for low-acid foods: plain vegetables, meats, beans and soups. It
+    reaches 240–250 °F (116–121 °C), which is hot enough to destroy botulism spores. Never
+    water-bath a low-acid food. Never pressure-can a pickled product just because you have a
+    pressure canner; follow the tested recipe for the product.
+  </p>
+  <p>
+    Processing times depend on jar size, pack style and altitude. At higher altitude, water
+    boils at a lower temperature, so you add time. A common rule is one extra minute per
+    1,000 feet above sea level, but always use the time given in a tested recipe. Start timing
+    when the water returns to a full boil, not when you put the jars in.
+  </p>
+
+  <h2 id="fridge">Refrigerator pickles</h2>
+  <p>
+    Refrigerator pickles are acidified and kept cold. They are not shelf-stable. The cold
+    temperature slows spoilage, but it does not sterilize the jar. Keep them below 4 °C, use
+    clean utensils, and eat them within the time the recipe states, usually one to two months.
+  </p>
+  <p>
+    A jar that has been left out overnight should be discarded. A jar that has been in the
+    fridge but smells off, looks slimy or has mold should be discarded. Do not assume that
+    because it was refrigerated it is automatically safe.
+  </p>
+
+  <h2 id="mold">Mold, kahm and when to bin it</h2>
+  <p>
+    Not every white film is mold. Kahm yeast is a thin, flat, white or cream-coloured film
+    that forms on the surface of some ferments. It is harmless, though it can taste bitter.
+    You can skim it off, keep the vegetables submerged, and continue.
+  </p>
+  <p>
+    Fuzzy mold is different. If the growth is hairy, green, blue, black or pink, or if it
+    extends below the surface, discard the batch. Do not skim it and eat the rest. Mold can
+    produce mycotoxins that diffuse into the brine and the food.
+  </p>
+  <p>
+    Other reasons to discard: a pink or black brine, a slimy texture, a putrid or faecal
+    smell, a bulging lid, liquid that spurts when opened, or vegetables that have turned soft
+    and disintegrated. These are not “character.” They are signs that the wrong organisms won.
+  </p>
+
+  <h2 id="risky">Oil, garlic, eggs and fish</h2>
+  <p>
+    Oil can create an oxygen-free environment, which is exactly what botulism needs. Garlic
+    and herbs in oil are a known risk if left at room temperature. If you make an oil-based
+    pickle, keep it refrigerated, use an acid component, and follow a tested recipe. Do not
+    store garlic-in-oil at room temperature.
+  </p>
+  <p>
+    Pickled eggs are a low-acid food. They must be refrigerated and covered in an acidic
+    brine. Do not leave them out. Pickled fish and meat also require refrigeration and a
+    tested cure. They are not equivalent to vegetable pickles.
+  </p>
+  <p>
+    This page is educational, not a substitute for a food-safety authority. If you are
+    preserving for a business, a cottage-food operation or a community kitchen, follow your
+    local regulations and get your recipes and processes reviewed.
+  </p>
+
+  <div slot="sources">
+    <ul>
+      <li><a href="https://www.fsis.usda.gov/food-safety/foodborne-illness-and-disease/illnesses-and-pathogens/botulism" rel="noopener">USDA FSIS: Clostridium botulinum &amp; Botulism</a> — pH 4.6, anaerobic growth, prevention.</li>
+      <li><a href="https://www.cdc.gov/botulism/consumer.html" rel="noopener">CDC: Home-Canned Foods and Botulism</a> — canning methods and symptoms.</li>
+      <li><a href="https://nchfp.uga.edu/" rel="noopener">National Center for Home Food Preservation</a> — tested recipes and processing times.</li>
+      <li><a href="https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/pickling" rel="noopener">University of Minnesota Extension: Pickling produce</a> — acidification and pH testing.</li>
+      <li><a href="https://extension.oregonstate.edu/catalog/pnw-355-pickling-vegetables" rel="noopener">Oregon State University Extension: Pickling vegetables</a> — salt, vinegar and firming agents.</li>
+      <li><a href="https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/348/348-594/348-594.html" rel="noopener">Virginia Tech Extension: Boiling water bath canning</a> — high-acid vs low-acid foods.</li>
+    </ul>
+  </div>
+</ArticleLayout>

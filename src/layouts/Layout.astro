@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, canonical, url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonld?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = '/og-default.png',
+  type = 'website',
+  noindex = false,
+  jsonld,
+  bodyClass = '',
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const canonicalUrl = canonical(Astro.url.pathname.replace(/^\/pickles/, '') || '/');
+const ogImage = image.startsWith('http') ? image : `${SITE.url}${url(image)}`;
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${SITE.name} — ${SITE.tagline}`,
+  url: canonical('/'),
+  description: SITE.description,
+  publisher: {
+    '@type': 'Person',
+    name: SITE.author,
+  },
+};
+
+const blocks = [
+  websiteLd,
+  ...(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#123c2e" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="Brine — notes from the pickle world" href={url('/rss.xml')} />
+
+    <meta property="og:site_name" content={`${SITE.name} — ${SITE.tagline}`} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Brine, a field guide to the pickled world" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {blocks.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <style>
+      .skip-link {
+        position: fixed;
+        top: 0.5rem;
+        left: 0.5rem;
+        z-index: 10000;
+        padding: 0.6rem 1rem;
+        background: var(--acid);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        font-weight: 700;
+        transform: translateY(-150%);
+      }
+      .skip-link:focus {
+        transform: none;
+      }
+    </style>
+  </body>
+</html>

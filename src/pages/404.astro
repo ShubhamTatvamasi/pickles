@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import JarArt from '../components/JarArt.astro';
+import { url } from '../lib/site';
+---
+
+<Layout title="404 — Empty jar" description="This page is not in the pantry." noindex>
+  <section class="not-found">
+    <div class="container not-found__grid">
+      <div>
+        <p class="eyebrow">404 · empty jar</p>
+        <h1 class="display">Nothing<br />in brine.</h1>
+        <p class="lede">
+          The page you are looking for is not in the pantry. It may have been moved, eaten, or
+          never pickled in the first place.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href={url('/atlas/')}>Back to the atlas</a>
+          <a class="btn" href={url('/')}>Home</a>
+        </div>
+      </div>
+      <div class="not-found__art" aria-hidden="true">
+        <JarArt color="#e8e0cd" accent="#c9c0ab" form="spear" label="EMPTY" title="An empty jar" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    padding-block: clamp(3rem, 8vw, 7rem);
+  }
+
+  .not-found__grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0.6rem 0 1rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+  }
+
+  .not-found__art {
+    max-width: 280px;
+    opacity: 0.75;
+  }
+
+  @media (min-width: 760px) {
+    .not-found__grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+    }
+
+    .not-found__art {
+      justify-self: end;
+    }
+  }
+</style>

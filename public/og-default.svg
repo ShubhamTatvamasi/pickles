@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f3eee1"/>
+  <rect width="1200" height="20" fill="#123c2e"/>
+  <rect x="0" y="610" width="1200" height="20" fill="#123c2e"/>
+
+  <text x="76" y="90" font-family="Menlo, monospace" font-size="16" letter-spacing="4" fill="#49564c">A FIELD GUIDE TO THE PICKLED WORLD</text>
+
+  <text x="72" y="250" font-family="Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" letter-spacing="-6" fill="#17231c">The world,</text>
+  <rect x="72" y="276" width="660" height="130" fill="#d9e24f"/>
+  <text x="86" y="378" font-family="Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" font-style="italic" letter-spacing="-6" fill="#17231c">in brine.</text>
+
+  <text x="78" y="468" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#49564c">53 pickles. 8 regions. The science, safety and recipes</text>
+  <text x="78" y="502" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#49564c">behind every jar.</text>
+
+  <text x="78" y="570" font-family="Menlo, monospace" font-size="17" letter-spacing="2" fill="#17231c">shubhamtatvamasi.com/pickles</text>
+
+  <!-- jar -->
+  <g transform="translate(850 120) scale(1.35)">
+    <ellipse cx="100" cy="272" rx="62" ry="8" fill="#17231c" opacity="0.15"/>
+    <path d="M62 44 H138 L146 62 Q156 74 156 96 V240 Q156 262 134 262 H66 Q44 262 44 240 V96 Q44 74 54 62 Z" fill="#d9e24f" stroke="#17231c" stroke-width="3"/>
+    <path d="M62 44 H138 L146 62 Q156 74 156 96 V240 Q156 262 134 262 H66 Q44 262 44 240 V96 Q44 74 54 62 Z" fill="none" stroke="#17231c" stroke-width="3"/>
+    <g stroke="#17231c" stroke-width="2">
+      <g transform="rotate(-13 100 170)">
+        <rect x="64" y="92" width="20" height="126" rx="10" fill="#2f5a3a"/>
+        <rect x="88" y="86" width="21" height="140" rx="10" fill="#2f5a3a"/>
+        <rect x="114" y="96" width="19" height="122" rx="9" fill="#2f5a3a"/>
+      </g>
+    </g>
+    <rect x="52" y="12" width="96" height="16" rx="3" fill="#17231c"/>
+    <rect x="56" y="28" width="88" height="9" rx="2" fill="#17231c"/>
+    <rect x="66" y="196" width="68" height="42" fill="#f3eee1" stroke="#17231c" stroke-width="2"/>
+    <text x="100" y="220" text-anchor="middle" font-family="Menlo, monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#17231c">BRINE</text>
+    <path d="M76 228h48" stroke="#17231c" stroke-width="1"/>
+  </g>
+</svg>

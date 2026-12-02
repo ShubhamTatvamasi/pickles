@@ -1,0 +1,244 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { allPickles, regionCounts } from '../data/pickles';
+import { allRecipes } from '../data/recipes';
+import { articles } from '../data/learn';
+import { SITE, url } from '../lib/site';
+---
+
+<Layout
+  title="About"
+  description="Why Brine exists, how the atlas is edited, how sources are chosen, and what the project is built with."
+>
+  <PageHeader
+    eyebrow="About the project"
+    title="A field guide, not a museum."
+    lede="Brine is a personal attempt to take pickles seriously: the microbiology, the history, the regional arguments and the practical business of getting a good jar. It is curated, opinionated and sourced."
+    accent="#e0a03a"
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-main prose">
+        <h2 id="why">Why this exists</h2>
+        <p>
+          Most pickle content online is either a single recipe with a life story, or a listicle
+          that treats “pickle” as a synonym for “cucumber in vinegar.” Both miss the point.
+          Pickling is one of the oldest food technologies on earth, and it looks different in
+          every climate and kitchen. The same salt-and-time trick produces sauerkraut, kimchi,
+          achar, cornichons, curtido and a Mississippi koolickle.
+        </p>
+        <p>
+          This site is an attempt to put those traditions in one place without flattening them.
+          It is not exhaustive. It is a curated atlas with enough depth to be useful, and enough
+          honesty to say when a story is contested.
+        </p>
+
+        <h2 id="name">Why “Brine”</h2>
+        <p>
+          The name is the medium, not the product. Brine is what connects a Korean onggi, a
+          Polish barrel, a New York deli crock and a Moroccan lemon jar. It is also a word that
+          sounds like what it is. “The Pickle Atlas” is the subtitle because that is what the
+          site is: a map, not an encyclopedia.
+        </p>
+
+        <h2 id="method">How the atlas is edited</h2>
+        <p>
+          Entries are chosen for one of three reasons: the technique is distinctive, the
+          history is significant, or the pickle is a genuine regional marker. The atlas favours
+          depth over coverage. There are thousands of household pickles that are not here.
+        </p>
+        <p>
+          Each entry has a region, a primary method, a flavour profile and a short account of
+          how it is made and eaten. The flavour scales (heat 0–3, tang 1–5, crunch 1–3) are
+          editorial judgments, not measurements. They are there to help you navigate, not to
+          settle an argument.
+        </p>
+        <p>
+          Recipes are written with weights where they matter, 5% vinegar where acidity matters,
+          and explicit safety notes. They are tested-style recipes, not lab-verified protocols.
+          For shelf-stable canning, use a tested source such as the National Center for Home
+          Food Preservation and follow its processing times.
+        </p>
+
+        <h2 id="sources">Sourcing and corrections</h2>
+        <p>
+          Historical claims are checked against at least two independent sources where
+          possible. When the evidence is thin, the entry says so. Wikipedia is used as a
+          starting point and for bibliographies, not as a final authority. Safety guidance
+          follows USDA, CDC, NCHFP and university extension publications.
+        </p>
+        <p>
+          If you find an error, a missing pickle or a recipe that does not work, the project is
+          open on GitHub. Corrections are welcome, especially from people who cook these
+          traditions at home.
+        </p>
+
+        <h2 id="safety">Safety disclaimer</h2>
+        <p>
+          This site is educational. It is not medical advice, and it is not a substitute for a
+          tested recipe or local food-safety regulation. Pickling involves a real risk of
+          botulism if done incorrectly. Read the <a href={url('/learn/safety/')}>safety guide</a>
+          before making fermented or canned pickles, and when in doubt, throw it out.
+        </p>
+      </div>
+
+      <aside class="about-side">
+        <div class="stat-card">
+          <p class="mono">The project in numbers</p>
+          <ul>
+            <li><strong>{allPickles.length}</strong><span>atlas entries</span></li>
+            <li><strong>{regionCounts.length}</strong><span>regions</span></li>
+            <li><strong>{allRecipes.length}</strong><span>recipes</span></li>
+            <li><strong>{articles.length + 1}</strong><span>guides</span></li>
+          </ul>
+        </div>
+
+        <div class="colophon">
+          <p class="mono">Colophon</p>
+          <dl>
+            <div><dt>Framework</dt><dd>Astro 5</dd></div>
+            <div><dt>Interactivity</dt><dd>Svelte 5 islands</dd></div>
+            <div><dt>Type</dt><dd>Fraunces &amp; Inter</dd></div>
+            <div><dt>Illustration</dt><dd>Hand-built SVG</dd></div>
+            <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+            <div><dt>Deploy</dt><dd>GitHub Actions</dd></div>
+          </dl>
+        </div>
+
+        <div class="about-links">
+          <a class="btn btn--primary" href={SITE.repo} target="_blank" rel="noopener noreferrer">View the source ↗</a>
+          <a class="btn" href={url('/sources/')}>Sources</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .about-main h2 {
+    margin-top: 2.4rem;
+  }
+
+  .about-main h2:first-child {
+    margin-top: 0;
+  }
+
+  .about-main p {
+    max-width: 68ch;
+  }
+
+  .about-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-card,
+  .colophon {
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    padding: 1.1rem;
+  }
+
+  .stat-card > .mono,
+  .colophon > .mono {
+    display: block;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stat-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.6rem 0 0;
+  }
+
+  .stat-card li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  .stat-card li:last-child {
+    border-bottom: 0;
+  }
+
+  .stat-card strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .stat-card span {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+  .colophon dl {
+    margin: 0.6rem 0 0;
+  }
+
+  .colophon dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .colophon dl div:last-child {
+    border-bottom: 0;
+  }
+
+  .colophon dt {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+  }
+
+  .colophon dd {
+    margin: 0;
+    font-size: 0.78rem;
+    text-align: right;
+  }
+
+  .about-links {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 900px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 720px) 320px;
+      justify-content: space-between;
+      gap: 4rem;
+    }
+
+    .about-side {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+</style>

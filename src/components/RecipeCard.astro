@@ -1,0 +1,115 @@
+---
+import { url } from '../lib/site';
+import type { Recipe } from '../data/recipe-types';
+
+interface Props {
+  recipe: Recipe;
+  index?: number;
+}
+
+const { recipe, index } = Astro.props;
+const number = index !== undefined ? String(index).padStart(2, '0') : undefined;
+---
+
+<a class="recipe-card" href={url(`/recipes/${recipe.slug}/`)}>
+  <div class="recipe-card__top">
+    <span class="recipe-card__method">{recipe.method}</span>
+    {number && <span class="recipe-card__no">{number}</span>}
+  </div>
+  <h3 class="recipe-card__title">{recipe.title}</h3>
+  <p class="recipe-card__sub">{recipe.subtitle}</p>
+  <div class="recipe-card__meta">
+    <span>{recipe.totalTime}</span>
+    <span>{recipe.difficulty}</span>
+    <span>{recipe.cuisine}</span>
+  </div>
+  <span class="recipe-card__arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .recipe-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.2rem 1.2rem;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 250px;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s;
+  }
+
+  .recipe-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+    background: var(--cream);
+  }
+
+  .recipe-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+  }
+
+  .recipe-card__method {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3em 0.55em;
+    border: 1px solid var(--ink);
+    background: var(--acid);
+  }
+
+  .recipe-card__no {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+  }
+
+  .recipe-card__title {
+    font-size: 1.5rem;
+    line-height: 1.02;
+    margin-bottom: 0.5rem;
+    max-width: 18ch;
+  }
+
+  .recipe-card__sub {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+  }
+
+  .recipe-card__meta {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.7rem;
+  }
+
+  .recipe-card__arrow {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 3.4rem;
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.18s, transform 0.18s;
+  }
+
+  .recipe-card:hover .recipe-card__arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+</style>

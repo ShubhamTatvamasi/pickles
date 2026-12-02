@@ -1,0 +1,352 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BrineCalculator from '../components/BrineCalculator.svelte';
+import PickleMatch from '../components/PickleMatch.svelte';
+import Callout from '../components/Callout.astro';
+import { allPickles } from '../data/pickles';
+import { url } from '../lib/site';
+
+const matchData = allPickles.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  country: p.country,
+  region: p.region,
+  summary: p.summary,
+  tags: p.tags,
+  methods: p.methods,
+  heat: p.heat,
+  tang: p.tang,
+  crunch: p.crunch,
+  color: p.color,
+  accent: p.accent,
+  href: url(`/atlas/${p.slug}/`),
+}));
+
+const saltTable = [
+  ['Fine sea salt / pickling salt', '6 g', '18 g', '288 g'],
+  ['Table salt', '6 g', '18 g', '288 g'],
+  ['Morton kosher salt', '4.8 g', '14 g', '230 g'],
+  ['Diamond Crystal kosher salt', '2.8 g', '8 g', '140 g'],
+  ['Flaky sea salt', '3 g', '9 g', '140 g'],
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'The Brine Lab — pickling tools',
+  description: 'A salt-brine calculator, a vinegar-brine ratio checker and a pickle matchmaker.',
+  mainEntity: {
+    '@type': 'SoftwareApplication',
+    name: 'Brine calculator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+  },
+};
+---
+
+<Layout
+  title="Tools"
+  description="Calculate salt brine by weight, check a vinegar pickle ratio, and find the pickle that matches your meal and mood."
+  jsonld={jsonld}
+>
+  <PageHeader
+    eyebrow="Tools · ratios, not vibes"
+    title="The Brine Lab"
+    lede="A scale and a calculator will take you further than a shelf of gadgets. Use these tools to check a ratio, convert salt, or find a jar that fits the way you actually eat."
+    accent="#d9e24f"
+    crumbs={[{ label: 'Tools' }]}
+  >
+    <p slot="aside" class="mono head-note">
+      The calculator is a starting point. For shelf-stable canning, use a tested recipe and
+      follow its processing time.
+    </p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container calc-grid">
+      <div class="calc-copy">
+        <p class="eyebrow">01 · Salt</p>
+        <h2 class="h2">Brine,<br />by weight.</h2>
+        <p>
+          Salt percentages are the difference between a reliable ferment and a spoiled one.
+          The calculator uses total weight (vegetables plus water) for a wet brine, or just the
+          vegetable weight for a dry salt.
+        </p>
+        <ul class="plain-list">
+          <li><strong>2%</strong> — sauerkraut, most dry-salted cabbage</li>
+          <li><strong>3.5–5%</strong> — cucumber brines, half-sours, dills</li>
+          <li><strong>5–7%</strong> — kimchi salting before rinsing</li>
+        </ul>
+        <a class="link-arrow" href={url('/learn/science/')}>Why salt works</a>
+      </div>
+      <div>
+        <BrineCalculator client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="table-block">
+        <div class="table-head">
+          <h2>Salt by volume is a trap.</h2>
+          <p>
+            A teaspoon is not a unit of salt. These are rough averages; the only reliable
+            method is a scale.
+          </p>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Salt type</th><th>1 tsp</th><th>1 tbsp</th><th>1 cup</th></tr>
+          </thead>
+          <tbody>
+            {saltTable.map((row) => (
+              <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="table-note">
+          Based on typical supermarket densities. Brand, crystal size and humidity change the
+          weight. When a recipe gives both volume and weight, trust the weight.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section match-section" id="match">
+    <div class="container match-grid">
+      <div class="match-copy">
+        <p class="eyebrow">02 · Match</p>
+        <h2 class="h2">Find your<br />pickle.</h2>
+        <p>
+          Three questions about the meal, the time and the sensation you are after. The
+          matchmaker scores all {allPickles.length} atlas entries and gives you three jars to
+          consider.
+        </p>
+        <p class="small muted">
+          It is a parlour game with a data layer, not a recommendation engine. The entries
+          themselves are the real guide.
+        </p>
+        <a class="link-arrow" href={url('/atlas/')}>Browse the atlas instead</a>
+      </div>
+      <div>
+        <PickleMatch client:load pickles={matchData} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="temp-head">
+        <p class="eyebrow">03 · Temperature</p>
+        <h2 class="h2">The thermometer<br />is a seasoning.</h2>
+        <p class="lede">
+          Fermentation speed roughly doubles with every 10 °C, until the vegetables soften.
+          These ranges are a practical guide for home ferments, not a lab specification.
+        </p>
+      </div>
+      <div class="temp-grid">
+        <div class="temp-card">
+          <span class="temp-card__range">10–15 °C</span>
+          <h3>Slow and crisp</h3>
+          <p>4–8 weeks. Clean flavour, very firm texture. Good for winter kraut and long cucumber ferments.</p>
+        </div>
+        <div class="temp-card temp-card--ideal">
+          <span class="temp-card__range">18–22 °C</span>
+          <h3>The sweet spot</h3>
+          <p>1–4 weeks. Predictable pace, balanced flavour, good texture. Most recipes assume this range.</p>
+        </div>
+        <div class="temp-card">
+          <span class="temp-card__range">24–28 °C</span>
+          <h3>Fast and risky</h3>
+          <p>3–10 days. Faster sourness, but more risk of softness, kahm yeast and off-flavours.</p>
+        </div>
+        <div class="temp-card temp-card--avoid">
+          <span class="temp-card__range">30 °C +</span>
+          <h3>Avoid</h3>
+          <p>Above 30 °C, spoilage organisms catch up and pectin breaks down. Move the jar somewhere cooler.</p>
+        </div>
+      </div>
+
+      <Callout type="safety">
+        <p>
+          Temperature does not replace salt or acidity. A warm jar is not safe just because it
+          is fermenting. Keep vegetables submerged, use the ratio the recipe specifies, and
+          refrigerate when the pickle is ready.
+          <a href={url('/learn/safety/')}>Read the safety guide →</a>
+        </p>
+      </Callout>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .head-note {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.6rem;
+    max-width: 36ch;
+  }
+
+  .calc-grid,
+  .match-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .calc-copy h2,
+  .match-copy h2 {
+    margin: 0.6rem 0 1rem;
+  }
+
+  .calc-copy p,
+  .match-copy p {
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+
+  .plain-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .plain-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .plain-list strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .table-block {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.2rem;
+  }
+
+  .table-head {
+    display: grid;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .table-head h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  .table-head p {
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  td:not(:first-child) {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .table-note {
+    margin-top: 0.8rem;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    max-width: 64ch;
+  }
+
+  .match-section {
+    background: var(--paper-deep);
+    border-block: 1.5px solid var(--ink);
+  }
+
+  .temp-head {
+    margin-bottom: 2rem;
+  }
+
+  .temp-head h2 {
+    margin: 0.6rem 0 0.8rem;
+  }
+
+  .temp-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-bottom: 1.5rem;
+  }
+
+  .temp-card {
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    padding: 1.1rem;
+    min-height: 190px;
+  }
+
+  .temp-card--ideal {
+    background: var(--acid);
+  }
+
+  .temp-card--avoid {
+    background: #f8e9e1;
+  }
+
+  .temp-card__range {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .temp-card h3 {
+    font-size: 1.4rem;
+    margin: 0.5rem 0 0.4rem;
+  }
+
+  .temp-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 880px) {
+    .calc-grid,
+    .match-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+    }
+
+    .table-head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+  }
+</style>

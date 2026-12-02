@@ -1,0 +1,217 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const groups = [
+  {
+    title: 'Safety and science',
+    note: 'The sources that govern every claim about pH, salt, botulism and canning on this site.',
+    items: [
+      { name: 'USDA FSIS — Clostridium botulinum & Botulism', url: 'https://www.fsis.usda.gov/food-safety/foodborne-illness-and-disease/illnesses-and-pathogens/botulism', type: 'Primary / government', use: 'pH 4.6, anaerobic growth, prevention.' },
+      { name: 'CDC — Home-Canned Foods and Botulism', url: 'https://www.cdc.gov/botulism/consumer.html', type: 'Primary / government', use: 'Canning methods, symptoms, discard rules.' },
+      { name: 'National Center for Home Food Preservation', url: 'https://nchfp.uga.edu/', type: 'Primary / extension', use: 'Tested recipes, processing times, fermentation guidance.' },
+      { name: 'University of Minnesota Extension — Pickling produce', url: 'https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/pickling', type: 'Extension', use: 'Acidification, pH testing, recipe structure.' },
+      { name: 'Oregon State University Extension — Pickling vegetables (PNW 355)', url: 'https://extension.oregonstate.edu/catalog/pnw-355-pickling-vegetables', type: 'Extension', use: 'Salt, vinegar, firming agents, brined pickles.' },
+      { name: 'Virginia Tech Extension — Boiling Water Bath Canning', url: 'https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/348/348-594/348-594.html', type: 'Extension', use: 'High-acid vs low-acid, processing.' },
+      { name: 'Wikipedia — Pickling', url: 'https://en.wikipedia.org/wiki/Pickling', type: 'Reference', use: 'Fermentation succession, history, regional overview.' },
+      { name: 'Harold McGee — On Food and Cooking', url: 'https://www.worldcat.org/title/on-food-and-cooking/oclc/56590796', type: 'Book', use: 'Enzymes, pectin, fermentation aromas.' },
+    ],
+  },
+  {
+    title: 'History and culture',
+    note: 'Used for chronology, regional context and the social life of pickles. Contested claims are flagged in the entries.',
+    items: [
+      { name: 'HISTORY — The Juicy 4,000-Year History of Pickles', url: 'https://www.history.com/articles/pickles-history-timeline', type: 'Editorial / history', use: 'Timeline, Brooklyn, Appert, deli culture.' },
+      { name: 'ASOR — Pickles and Prehistory', url: 'https://anetoday.org/pickles-and-prehistory/', type: 'Academic / specialist', use: 'The cucumber evidence problem in the ancient Near East.' },
+      { name: 'PBS Food — History in a Jar', url: 'https://www.pbs.org/food/stories/history-pickles/', type: 'Editorial', use: '2030 BCE claim and American pickle culture.' },
+      { name: 'Live History India — Pickle, Preserved by History', url: 'https://www.livehistoryindia.com/story/living-culture/pickle-preserved-by-history', type: 'Editorial / history', use: 'Indian achar history and regional varieties.' },
+      { name: 'Wikipedia — Kimchi', url: 'https://en.wikipedia.org/wiki/Kimchi', type: 'Reference', use: 'Chili introduction, kimjang, UNESCO, varieties.' },
+      { name: 'UNESCO — Gimjang, making and sharing kimchi', url: 'https://ich.unesco.org/en/RL/gimjang-making-and-sharing-kimchi-in-the-republic-of-korea-00881', type: 'Primary / heritage', use: 'Kimjang as intangible cultural heritage.' },
+      { name: 'Japan Guide — Tsukemono', url: 'https://www.japan-guide.com/e/e2349.html', type: 'Reference / travel', use: 'Nukazuke, kasuzuke, misozuke, shoyuzuke.' },
+      { name: 'Slow Food — A Jarful of Flavor', url: 'https://www.slowfood.com/blog-and-news/a-jarful-of-flavor-pickles-from-around-the-world/', type: 'Editorial / food culture', use: 'Regional pickle traditions and Ark of Taste products.' },
+    ],
+  },
+  {
+    title: 'Recipes and regional technique',
+    note: 'Used to cross-check ratios, methods and the practical details in the recipe library.',
+    items: [
+      { name: 'NCHFP — Dill Pickles', url: 'https://nchfp.uga.edu/how/ferment/recipes/dill-pickles', type: 'Primary / tested recipe', use: 'Fermented dill procedure and brine ratio.' },
+      { name: 'NDSU Extension — Making Pickled Products', url: 'https://www.ndsu.edu/agriculture/extension/publications/food-preservation-making-pickled-products', type: 'Extension', use: 'Cucumber selection, salt, vinegar, quick dill.' },
+      { name: 'Penn State Extension — Quick Process Pickles', url: 'https://extension.psu.edu/lets-preserve-quick-process-pickles', type: 'Extension', use: 'Fresh-pack dills, bread-and-butter, relishes.' },
+      { name: 'BBC Food — Dill pickles', url: 'https://www.bbc.co.uk/food/recipes/dill_pickles_81100', type: 'Recipe', use: 'Salt draw, vinegar ratio, processing.' },
+      { name: 'The Kitchn — Homemade Dill Pickles', url: 'https://www.thekitchn.com/how-to-make-dill-pickles-cooking-lessons-from-the-kitchn-193350', type: 'Recipe / editorial', use: '1:1 brine formula, Kirby and Persian cucumbers.' },
+      { name: 'Old Farmer’s Almanac — Refrigerator Dill Pickles', url: 'https://www.almanac.com/recipe/quick-and-easy-refrigerator-dill-pickles', type: 'Recipe', use: 'Refrigerator dill method and USDA adaptation.' },
+      { name: 'Whats4eats — International Pickle Recipes', url: 'https://whats4eats.com/pickles', type: 'Recipe collection', use: 'Regional recipe overview and vocabulary.' },
+      { name: 'Wikipedia — List of pickled foods', url: 'https://en.wikipedia.org/wiki/List_of_pickled_foods', type: 'Reference', use: 'Coverage check for regional pickles.' },
+    ],
+  },
+  {
+    title: 'Reference and further browsing',
+    note: 'Starting points for readers who want to go further. These are not treated as final authorities.',
+    items: [
+      { name: 'TasteAtlas — Preserved vegetables', url: 'https://www.tasteatlas.com/best-rated-preserved-vegetables-in-asia', type: 'Reference / food atlas', use: 'Regional dish descriptions and coverage.' },
+      { name: 'Japan MAFF — Pickled foods', url: 'https://www.maff.go.jp/e/policies/market/dento_syoku/bunrui/tukemono.html', type: 'Primary / government', use: 'Japanese pickle classification.' },
+      { name: 'Chowhound — Traditional pickled foods', url: 'https://www.chowhound.com/1747813/traditional-pickled-foods-around-world', type: 'Editorial', use: 'Regional overview, tsukemono and turşu.' },
+      { name: 'Forbes — Pickles from around the world', url: 'https://www.forbes.com/sites/stephaniegravalese/2024/11/14/7-pickles-from-around-the-world-to-celebrate-national-pickle-day/', type: 'Editorial', use: 'Kimchi and National Pickle Day context.' },
+      { name: 'Matador Network — Pickled fruits and vegetables', url: 'https://matadornetwork.com/read/best-pickled-fruits-around-world/', type: 'Editorial', use: 'Southeast Asian and Japanese pickles.' },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Sources"
+  description="The sources behind Brine: USDA, CDC, NCHFP, university extension publications, history and food-culture references."
+>
+  <PageHeader
+    eyebrow="Bibliography · accessed Dec 2026"
+    title="Sources"
+    lede="Every factual claim on this site should be traceable to something. These are the sources used for the atlas, the guides and the recipes, grouped by what they support."
+    accent="#6f9c92"
+    crumbs={[{ label: 'Sources' }]}
+  />
+
+  <section class="section">
+    <div class="container sources">
+      <div class="source-note">
+        <p>
+          <strong>How to read this list:</strong> “Primary” means a government, university
+          extension, standards body or tested recipe source. “Reference” means an encyclopedia
+          or food atlas used for orientation. “Editorial” means a magazine, newspaper or recipe
+          site used for context, not for safety-critical claims.
+        </p>
+        <p>
+          Links open in a new tab. Some sources are updated over time; the date below is when
+          they were accessed, not necessarily when they were published.
+        </p>
+      </div>
+
+      {groups.map((group, gi) => (
+        <section class="source-group">
+          <div class="group-head">
+            <span class="mono">0{gi + 1}</span>
+            <h2>{group.title}</h2>
+            <p>{group.note}</p>
+          </div>
+          <ol class="source-list">
+            {group.items.map((item) => (
+              <li>
+                <div class="source-main">
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>
+                  <p>{item.use}</p>
+                </div>
+                <span class="source-type">{item.type}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <p class="correction">
+        Found a broken link or a claim that needs a better source?
+        <a href="https://github.com/shubhamtatvamasi/pickles/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sources {
+    max-width: 1000px;
+  }
+
+  .source-note {
+    border-left: 3px solid var(--acid-deep);
+    padding-left: 1rem;
+    margin-bottom: 3rem;
+    max-width: 76ch;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .source-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .source-group {
+    margin-bottom: 3rem;
+  }
+
+  .group-head {
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .group-head .mono {
+    color: var(--chili);
+    font-size: 0.6rem;
+  }
+
+  .group-head h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+  }
+
+  .group-head p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    max-width: 70ch;
+  }
+
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .source-list li {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  .source-main a {
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+  }
+
+  .source-main p {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .source-type {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+  }
+
+  .correction {
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 760px) {
+    .source-list li {
+      grid-template-columns: 1fr 190px;
+      align-items: baseline;
+    }
+
+    .source-type {
+      text-align: right;
+    }
+  }
+</style>

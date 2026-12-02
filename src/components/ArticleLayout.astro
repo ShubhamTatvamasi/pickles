@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { articles } from '../data/learn';
+import { canonical, url } from '../lib/site';
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  description: string;
+  category: string;
+  readingTime: string;
+  accent?: string;
+  toc: TocItem[];
+  slug: string;
+}
+
+const { title, subtitle, description, category, readingTime, accent = '#d9e24f', toc, slug } = Astro.props;
+
+const related = articles.filter((a) => a.slug !== slug).slice(0, 3);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  url: canonical(`/learn/${slug}/`),
+  datePublished: '2026-12-02',
+  dateModified: '2026-12-02',
+  author: { '@type': 'Person', name: 'Shubham Tatvamasi' },
+  publisher: { '@type': 'Organization', name: 'Brine' },
+  articleSection: category,
+};
+---
+
+<Layout title={title} description={description} type="article" jsonld={jsonld}>
+  <header class="article-head" style={`--accent:${accent}`}>
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Learn', href: '/learn/' }, { label: title }]} />
+      <div class="head-row">
+        <div>
+          <span class="tag tag--solid">{category}</span>
+          <h1>{title}</h1>
+          <p class="subtitle">{subtitle}</p>
+        </div>
+        <div class="head-meta">
+          <span class="mono">{readingTime} read</span>
+          <span class="mono">Edited Dec 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container article-body">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc__label">On this page</p>
+      <ol>
+        {toc.map((item) => (
+          <li><a href={`#${item.id}`}>{item.label}</a></li>
+        ))}
+      </ol>
+      <a class="toc__back" href={url('/learn/')}>← All guides</a>
+    </aside>
+
+    <article class="prose">
+      <slot />
+      <div class="sources">
+        <h2 id="sources">Sources and further reading</h2>
+        <slot name="sources" />
+      </div>
+    </article>
+  </div>
+
+  <section class="container related">
+    <div class="related-head">
+      <h2>Keep reading</h2>
+      <a class="link-arrow" href={url('/learn/')}>All guides</a>
+    </div>
+    <div class="related-grid">
+      {related.map((a) => (
+        <a class="related-card" href={url(`/learn/${a.slug}/`)}>
+          <span class="mono">{a.category}</span>
+          <h3>{a.title}</h3>
+          <p>{a.subtitle}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .article-head {
+    padding-block: 2.5rem 3rem;
+    border-bottom: 1.5px solid var(--ink);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, var(--paper)), var(--paper));
+  }
+
+  .head-row {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+    margin-top: 1.2rem;
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 6.5vw, 5.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin: 0.7rem 0 0.8rem;
+    max-width: 18ch;
+  }
+
+  .subtitle {
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  .head-meta {
+    display: flex;
+    gap: 1.2rem;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.62rem;
+    padding-bottom: 0.3rem;
+  }
+
+  .article-body {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .toc {
+    align-self: start;
+  }
+
+  .toc__label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.8rem;
+  }
+
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--rule);
+  }
+
+  .toc li {
+    margin: 0;
+  }
+
+  .toc a {
+    display: block;
+    padding: 0.4rem 0 0.4rem 0.85rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+  }
+
+  .toc a:hover {
+    color: var(--ink);
+    border-left-color: var(--chili);
+  }
+
+  .toc__back {
+    display: inline-block;
+    margin-top: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .toc__back:hover {
+    color: var(--chili);
+  }
+
+  .sources {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .sources :global(h2) {
+    margin-top: 0;
+    font-size: 1.4rem;
+  }
+
+  .sources :global(ul) {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .related {
+    padding-block: 3rem 1rem;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .related-head h2 {
+    font-size: 2rem;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .related-card {
+    padding: 1rem;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    text-decoration: none;
+    transition: transform 0.16s, box-shadow 0.16s;
+  }
+
+  .related-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .related-card .mono {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .related-card h3 {
+    font-size: 1.2rem;
+    margin: 0.4rem 0 0.3rem;
+  }
+
+  .related-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 899px) {
+    .toc {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .article-body {
+      grid-template-columns: 240px minmax(0, 720px);
+      justify-content: center;
+      gap: 4rem;
+    }
+
+    .toc {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+
+    .head-row {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

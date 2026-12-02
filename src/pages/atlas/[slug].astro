@@ -1,0 +1,549 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JarArt from '../../components/JarArt.astro';
+import PickleCard from '../../components/PickleCard.astro';
+import { allPickles, relatedPickles } from '../../data/pickles';
+import { recipeForPickle } from '../../data/recipes';
+import { url } from '../../lib/site';
+
+export function getStaticPaths() {
+  return allPickles.map((pickle) => ({ params: { slug: pickle.slug }, props: { pickle } }));
+}
+
+const { pickle } = Astro.props;
+
+const index = allPickles.findIndex((p) => p.slug === pickle.slug);
+const prev = index > 0 ? allPickles[index - 1] : null;
+const next = index < allPickles.length - 1 ? allPickles[index + 1] : null;
+const related = relatedPickles(pickle, 3);
+const recipe = recipeForPickle(pickle.slug);
+
+const heatLabel = ['None', 'Gentle', 'Medium', 'Hot'][pickle.heat] ?? 'None';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${pickle.name} — pickle profile`,
+  description: pickle.description,
+  url: `${Astro.site}${url(`/atlas/${pickle.slug}/`)}`,
+  about: { '@type': 'Thing', name: pickle.name },
+  articleSection: 'The Pickle Atlas',
+  author: { '@type': 'Person', name: 'Shubham Tatvamasi' },
+  publisher: { '@type': 'Organization', name: 'Brine' },
+};
+---
+
+<Layout title={`${pickle.name} — ${pickle.country}`} description={pickle.summary} type="article" jsonld={jsonld}>
+  <header class="pickle-head" style={`--p-color:${pickle.color};--p-accent:${pickle.accent}`}>
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Atlas', href: '/atlas/' }, { label: pickle.name }]} />
+      <div class="head-grid">
+        <div class="head-copy">
+          <p class="eyebrow">{pickle.region} · {pickle.country}</p>
+          <h1>{pickle.name}</h1>
+          {pickle.localName && (
+            <p class="local">{pickle.localName}{pickle.transliteration ? ` · ${pickle.transliteration}` : ''}</p>
+          )}
+          <p class="lede">{pickle.description}</p>
+          <div class="head-tags">
+            {pickle.methods.map((m) => <span class="tag tag--solid">{m}</span>)}
+            {pickle.aka && <span class="aka">Also: {pickle.aka}</span>}
+          </div>
+        </div>
+        <div class="jar-stage" aria-hidden="true">
+          <span class="entry-no">No. {String(index + 1).padStart(3, '0')}</span>
+          <JarArt color={pickle.color} accent={pickle.accent} form={pickle.form} label={pickle.methods[0].split(' ')[0].toUpperCase()} title={`Illustration of ${pickle.name}`} />
+          <span class="stage-note">{pickle.methods.join(' · ')}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container detail-grid">
+    <main class="detail-main">
+      <section>
+        <h2>The story</h2>
+        <p class="story">{pickle.story}</p>
+      </section>
+
+      <section>
+        <h2>How it is made</h2>
+        <ol class="make-list">
+          {pickle.make.map((step, i) => (
+            <li>
+              <span class="make-no">{String(i + 1).padStart(2, '0')}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <h2>How to eat it</h2>
+        <ul class="eat-list">
+          {pickle.eat.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <aside class="fact-box">
+        <span class="fact-box__label">One thing to know</span>
+        <p>{pickle.fact}</p>
+      </aside>
+
+      {recipe && (
+        <a class="recipe-cta" href={url(`/recipes/${recipe.slug}/`)}>
+          <div>
+            <span class="mono">Make it at home</span>
+            <h2>{recipe.title}</h2>
+            <p>{recipe.totalTime} · {recipe.difficulty} · {recipe.yield}</p>
+          </div>
+          <span class="recipe-cta__arrow" aria-hidden="true">→</span>
+        </a>
+      )}
+    </main>
+
+    <aside class="detail-side">
+      <div class="profile">
+        <p class="profile__label">Flavor profile</p>
+        <div class="profile__row">
+          <span>Heat</span>
+          <div class="meter meter--heat" role="meter" aria-label="Heat" aria-valuemin="0" aria-valuemax="3" aria-valuenow={pickle.heat}>
+            {[0, 1, 2].map((i) => <span class:list={['meter__seg', { 'is-on': i < pickle.heat }]} />)}
+          </div>
+          <em>{heatLabel}</em>
+        </div>
+        <div class="profile__row">
+          <span>Tang</span>
+          <div class="meter" role="meter" aria-label="Tang" aria-valuemin="1" aria-valuemax="5" aria-valuenow={pickle.tang}>
+            {[0, 1, 2, 3, 4].map((i) => <span class:list={['meter__seg', { 'is-on': i < pickle.tang }]} />)}
+          </div>
+          <em>{pickle.tang}/5</em>
+        </div>
+        <div class="profile__row">
+          <span>Crunch</span>
+          <div class="meter" role="meter" aria-label="Crunch" aria-valuemin="1" aria-valuemax="3" aria-valuenow={pickle.crunch}>
+            {[0, 1, 2].map((i) => <span class:list={['meter__seg', { 'is-on': i < pickle.crunch }]} />)}
+          </div>
+          <em>{pickle.crunch}/3</em>
+        </div>
+
+        <dl class="profile__facts">
+          <div><dt>Region</dt><dd>{pickle.region}</dd></div>
+          <div><dt>Country</dt><dd>{pickle.country}</dd></div>
+          <div><dt>Method</dt><dd>{pickle.methods.join(', ')}</dd></div>
+          <div><dt>Main ingredient</dt><dd>{pickle.ingredients}</dd></div>
+        </dl>
+
+        <p class="profile__tags">
+          {pickle.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </p>
+      </div>
+
+      <a class="back-link" href={url('/atlas/')}>← Back to the atlas</a>
+    </aside>
+  </div>
+
+  <nav class="container pager" aria-label="Adjacent pickles">
+    {prev ? (
+      <a href={url(`/atlas/${prev.slug}/`)} class="pager__link">
+        <span class="mono">Previous</span>
+        <strong>{prev.name}</strong>
+      </a>
+    ) : <span></span>}
+    {next ? (
+      <a href={url(`/atlas/${next.slug}/`)} class="pager__link pager__link--next">
+        <span class="mono">Next</span>
+        <strong>{next.name}</strong>
+      </a>
+    ) : <span></span>}
+  </nav>
+
+  <section class="section related">
+    <div class="container">
+      <div class="related-head">
+        <h2 class="h2">Nearby jars.</h2>
+        <a class="link-arrow" href={url('/atlas/')}>Full atlas</a>
+      </div>
+      <div class="related-grid">
+        {related.map((p, i) => <PickleCard pickle={p} index={i + 1} compact />)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pickle-head {
+    position: relative;
+    padding-block: 2rem clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1.5px solid var(--ink);
+    background:
+      radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--p-color) 30%, transparent), transparent 45%),
+      linear-gradient(180deg, color-mix(in srgb, var(--p-color) 12%, var(--paper)), var(--paper));
+    overflow: hidden;
+  }
+
+  .head-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6.6rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    margin: 0.6rem 0 0.4rem;
+  }
+
+  .local {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  .lede {
+    max-width: 58ch;
+  }
+
+  .head-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+  }
+
+  .aka {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin-left: 0.3rem;
+  }
+
+  .jar-stage {
+    position: relative;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--p-color) 26%, var(--paper-raised)), color-mix(in srgb, var(--p-color) 8%, var(--paper-raised)));
+    border: 2px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    padding: 1.5rem;
+    display: grid;
+    place-items: center;
+    min-height: 380px;
+  }
+
+  .jar-stage :global(svg) {
+    width: min(70%, 250px);
+    filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.12));
+  }
+
+  .entry-no {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  .stage-note {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  .detail-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .detail-main section {
+    margin-bottom: 2.8rem;
+  }
+
+  .detail-main h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .story {
+    font-size: 1.12rem;
+    line-height: 1.72;
+    max-width: 68ch;
+  }
+
+  .make-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .make-list li {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  .make-no {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--chili);
+    padding-top: 0.25rem;
+  }
+
+  .make-list p {
+    margin: 0;
+    max-width: 64ch;
+  }
+
+  .eat-list {
+    max-width: 62ch;
+    padding-left: 1.1rem;
+  }
+
+  .eat-list li {
+    padding-left: 0.3rem;
+  }
+
+  .fact-box {
+    background: var(--brine);
+    color: var(--cream);
+    padding: 1.4rem 1.5rem;
+    border: 1.5px solid var(--brine-deep);
+    box-shadow: 5px 5px 0 var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .fact-box__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 0.5rem;
+  }
+
+  .fact-box p {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .recipe-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.3rem 1.4rem;
+    background: var(--acid);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .recipe-cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .recipe-cta h2 {
+    font-size: 1.5rem;
+    margin: 0.25rem 0 0.2rem;
+  }
+
+  .recipe-cta p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .recipe-cta__arrow {
+    font-size: 1.8rem;
+  }
+
+  .profile {
+    border: 1.5px solid var(--ink);
+    background: var(--paper-raised);
+    padding: 1.2rem;
+  }
+
+  .profile__label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .profile__row {
+    display: grid;
+    grid-template-columns: 58px auto 1fr;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.84rem;
+  }
+
+  .profile__row em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: right;
+  }
+
+  .profile__facts {
+    margin: 1.2rem 0 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.9rem;
+  }
+
+  .profile__facts div {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .profile__facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 0.15rem;
+  }
+
+  .profile__facts dd {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .profile__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .back-link:hover {
+    color: var(--chili);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    padding-block: 1.2rem;
+  }
+
+  .pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .pager__link .mono {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .pager__link strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+
+  .pager__link--next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .pager__link:hover strong {
+    color: var(--chili);
+  }
+
+  .related {
+    border-top: 0;
+  }
+
+  .related-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .related-head h2 {
+    font-size: 2.2rem;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  @media (min-width: 860px) {
+    .head-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+    }
+
+    .detail-grid {
+      grid-template-columns: minmax(0, 720px) 320px;
+      justify-content: space-between;
+      gap: 3.5rem;
+    }
+
+    .detail-side .profile {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+</style>
