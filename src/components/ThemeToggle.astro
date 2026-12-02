@@ -1,0 +1,145 @@
+---
+const options = [
+  { value: 'system', label: 'System theme' },
+  { value: 'light', label: 'Day theme' },
+  { value: 'dark', label: 'Night theme' },
+] as const;
+---
+
+<div class="theme-switch" role="group" aria-label="Color theme">
+  {options.map((option) => (
+    <button
+      type="button"
+      data-theme-choice={option.value}
+      aria-label={option.label}
+      title={option.label}
+      aria-pressed={option.value === 'system' ? 'true' : 'false'}
+    >
+      {option.value === 'system' && (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M9 21h6M12 17v4" />
+        </svg>
+      )}
+      {option.value === 'light' && (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      )}
+      {option.value === 'dark' && (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+        </svg>
+      )}
+    </button>
+  ))}
+</div>
+
+<style>
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1.5px solid var(--ink);
+    border-radius: 99px;
+    background: var(--paper-raised);
+    flex-shrink: 0;
+  }
+
+  .theme-switch button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s var(--ease), color 0.15s var(--ease);
+  }
+
+  .theme-switch button:hover {
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+
+  .theme-switch button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .theme-switch svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 420px) {
+    .theme-switch button {
+      width: 26px;
+      height: 26px;
+    }
+
+    .theme-switch svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+</style>
+
+<script>
+  type ThemeChoice = 'system' | 'light' | 'dark';
+
+  const STORAGE_KEY = 'brine-theme';
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const current = (): ThemeChoice => {
+    const choice = root.dataset.theme;
+    return choice === 'light' || choice === 'dark' ? choice : 'system';
+  };
+
+  const resolved = (choice: ThemeChoice): 'light' | 'dark' =>
+    choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
+
+  function sync() {
+    const active = current();
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === active));
+    });
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', resolved(active) === 'dark' ? '#0d1310' : '#f3eee1');
+    }
+  }
+
+  function setTheme(choice: ThemeChoice) {
+    root.dataset.theme = choice;
+    try {
+      localStorage.setItem(STORAGE_KEY, choice);
+    } catch {
+      /* storage may be unavailable */
+    }
+    sync();
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.themeChoice;
+      setTheme(choice === 'light' || choice === 'dark' ? choice : 'system');
+    });
+  });
+
+  media.addEventListener('change', sync);
+  sync();
+</script>

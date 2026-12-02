@@ -79,7 +79,7 @@
 
 <style>
   .burger {
-    margin-left: auto;
+    margin-left: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;

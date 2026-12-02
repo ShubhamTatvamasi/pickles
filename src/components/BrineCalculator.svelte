@@ -206,6 +206,7 @@
 
   .tabs button.active {
     background: var(--acid);
+    color: var(--on-acid);
     font-weight: 700;
   }
 
@@ -260,7 +261,7 @@
 
   .fields input[type='number'] {
     border: 1.5px solid var(--ink);
-    background: var(--cream);
+    background: var(--paper-raised);
     padding: 0.55rem 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.95rem;

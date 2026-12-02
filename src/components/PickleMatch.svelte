@@ -238,15 +238,20 @@
     text-align: left;
     padding: 0.85rem 1rem;
     border: 1.5px solid var(--ink);
-    background: var(--cream);
+    background: var(--paper-raised);
     cursor: pointer;
     transition: background 0.14s, transform 0.14s, box-shadow 0.14s;
   }
 
   .options button:hover {
     background: var(--acid);
+    color: var(--on-acid);
     transform: translate(-2px, -2px);
     box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .options button:hover .option-desc {
+    color: var(--on-acid);
   }
 
   .option-label {
@@ -312,14 +317,14 @@
     align-items: center;
     padding: 0.85rem 0.9rem;
     border: 1px solid var(--rule-dark);
-    background: var(--cream);
+    background: var(--paper-raised);
     color: var(--ink);
     text-decoration: none;
     transition: background 0.14s, border-color 0.14s;
   }
 
   .result:hover {
-    background: color-mix(in srgb, var(--pc) 14%, var(--cream));
+    background: color-mix(in srgb, var(--pc) 14%, var(--paper-raised));
     border-color: var(--ink);
   }
 

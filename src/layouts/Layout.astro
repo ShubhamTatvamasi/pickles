@@ -57,8 +57,21 @@ const blocks = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#123c2e" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3eee1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let choice = 'system';
+        try {
+          const saved = localStorage.getItem('brine-theme');
+          if (saved === 'light' || saved === 'dark' || saved === 'system') choice = saved;
+        } catch {
+          /* storage may be unavailable */
+        }
+        root.dataset.theme = choice;
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title="Brine — notes from the pickle world" href={url('/rss.xml')} />
 
@@ -93,7 +106,7 @@ const blocks = [
         z-index: 10000;
         padding: 0.6rem 1rem;
         background: var(--acid);
-        color: var(--ink);
+        color: var(--on-acid);
         border: 2px solid var(--ink);
         font-weight: 700;
         transform: translateY(-150%);

@@ -4,24 +4,33 @@
    ============================================================ */
 
 :root {
-  --paper: #f3eee1;
-  --paper-raised: #faf6ec;
-  --paper-deep: #e8e0cd;
-  --ink: #17231c;
-  --ink-soft: #49564c;
-  --ink-faint: #576258;
-  --rule: #c9c0ab;
-  --rule-dark: #9d9480;
-  --brine: #123c2e;
-  --brine-deep: #0a241b;
-  --brine-light: #1f5744;
-  --acid: #d9e24f;
-  --acid-deep: #b9c62e;
-  --chili: #b23a20;
-  --turmeric: #e0a03a;
-  --beet: #a63a5a;
-  --teal: #6f9c92;
-  --cream: #fffdf6;
+  /* System is the default; explicit choices set `color-scheme` below,
+     which is what light-dark() reads. */
+  color-scheme: light dark;
+
+  --paper: light-dark(#f3eee1, #0d1310);
+  --paper-raised: light-dark(#faf6ec, #141c17);
+  --paper-deep: light-dark(#e8e0cd, #1b251e);
+  --ink: light-dark(#17231c, #eee9d8);
+  --ink-soft: light-dark(#49564c, #b8b8a6);
+  --ink-faint: light-dark(#576258, #90927f);
+  --ink-prose: light-dark(#26342b, #d8d4c4);
+  --rule: light-dark(#c9c0ab, #374338);
+  --rule-dark: light-dark(#9d9480, #5a6653);
+  --brine: light-dark(#123c2e, #183a2c);
+  --brine-deep: light-dark(#0a241b, #091c14);
+  --brine-light: light-dark(#1f5744, #265a45);
+  --acid: light-dark(#d9e24f, #dbe45a);
+  --acid-deep: light-dark(#b9c62e, #c2cf3f);
+  --chili: light-dark(#b23a20, #e26848);
+  --turmeric: light-dark(#e0a03a, #e8b05a);
+  --beet: light-dark(#a63a5a, #d4708c);
+  --teal: light-dark(#6f9c92, #8abdb0);
+  --cream: light-dark(#fffdf6, #f7f2e1);
+  --on-acid: #17231c;
+  --callout-safety: light-dark(#f8e9e1, #2c1a15);
+  --callout-tip: light-dark(#f4f6dc, #242a13);
+  --callout-note: light-dark(#e9f0ec, #142620);
 
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -35,6 +44,16 @@
   --header-h: 72px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Explicit theme choices override the OS preference.
+   data-theme="system" (or no attribute) keeps light-dark() following the OS. */
+:root[data-theme='light'] {
+  color-scheme: only light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: only dark;
 }
 
 *,
@@ -74,7 +93,7 @@ body::before {
 
 ::selection {
   background: var(--acid);
-  color: var(--ink);
+  color: var(--on-acid);
 }
 
 img,
@@ -283,6 +302,7 @@ li {
 
 .btn--primary {
   background: var(--acid);
+  color: var(--on-acid);
 }
 
 .btn--dark {
@@ -457,7 +477,7 @@ a.card:hover,
 .prose {
   font-size: 1.06rem;
   line-height: 1.72;
-  color: #26342b;
+  color: var(--ink-prose);
 }
 
 .prose > * + * {
@@ -500,7 +520,7 @@ a.card:hover,
   font-family: var(--font-display);
   font-size: 1.35rem;
   line-height: 1.35;
-  color: var(--brine);
+  color: var(--ink);
 }
 
 .prose code {
@@ -568,17 +588,17 @@ a.card:hover,
 
 .callout--safety {
   border-left-color: var(--chili);
-  background: #f8e9e1;
+  background: var(--callout-safety);
 }
 
 .callout--tip {
   border-left-color: var(--acid-deep);
-  background: #f4f6dc;
+  background: var(--callout-tip);
 }
 
 .callout--note {
   border-left-color: var(--teal);
-  background: #e9f0ec;
+  background: var(--callout-note);
 }
 
 /* ---------- animation ---------- */

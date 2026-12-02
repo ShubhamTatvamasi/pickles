@@ -29,5 +29,6 @@
 
   .print-btn:hover {
     background: var(--acid);
+    color: var(--on-acid);
   }
 </style>

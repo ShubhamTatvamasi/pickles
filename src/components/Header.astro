@@ -1,6 +1,7 @@
 ---
 import { NAV, SITE, url } from '../lib/site';
 import MobileNav from './MobileNav.svelte';
+import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname.replace(/^\/pickles/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href.replace(/\/$/, '') + '/');
@@ -40,6 +41,8 @@ const isActive = (href: string) => path === href || path.startsWith(href.replace
     <div class="header-cta">
       <a class="btn btn--primary btn--sm" href={url('/atlas/')}>Explore the atlas <span aria-hidden="true">↗</span></a>
     </div>
+
+    <div class="theme-slot"><ThemeToggle /></div>
 
     <MobileNav client:load nav={NAV.map((n) => ({ ...n, href: url(n.href) }))} current={Astro.url.pathname} />
   </div>
@@ -146,12 +149,29 @@ const isActive = (href: string) => path === href || path.startsWith(href.replace
     display: none;
   }
 
+  .theme-slot {
+    margin-left: auto;
+    display: flex;
+  }
+
+  @media (max-width: 560px) {
+    .header-inner {
+      gap: 1rem;
+    }
+    .brand__sub {
+      display: none;
+    }
+  }
+
   @media (min-width: 940px) {
     .desktop-nav,
     .header-cta {
       display: flex;
     }
     .header-cta {
+      margin-left: 0;
+    }
+    .theme-slot {
       margin-left: 0;
     }
   }
