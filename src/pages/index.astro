@@ -7,7 +7,7 @@ import MethodIcon from '../components/MethodIcon.astro';
 import { allPickles, featuredPickles, regionCounts } from '../data/pickles';
 import { allRecipes, featuredRecipes } from '../data/recipes';
 import { articles } from '../data/learn';
-import { METHOD_STYLES, REGION_BLURBS, url } from '../lib/site';
+import { METHOD_STYLES, REGION_BLURBS, canonical, url } from '../lib/site';
 
 const methodCounts = METHOD_STYLES.map((method) => ({
   method,
@@ -23,11 +23,11 @@ const jsonld = {
   '@type': 'CollectionPage',
   name: 'Brine — The Pickle Atlas',
   description: 'A field guide to 53 pickles from eight regions, with the science, safety and recipes behind them.',
-  url: `${Astro.site}${url('/')}`,
+  url: canonical('/'),
   hasPart: featuredPickles.map((p) => ({
     '@type': 'Thing',
     name: p.name,
-    url: `${Astro.site}${url(`/atlas/${p.slug}/`)}`,
+    url: canonical(`/atlas/${p.slug}/`),
   })),
 };
 ---
@@ -778,6 +778,7 @@ const jsonld = {
   .quiz-cta p {
     max-width: 48ch;
     margin: 0;
+    color: var(--on-acid);
   }
 
   @media (min-width: 820px) {

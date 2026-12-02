@@ -1,15 +1,14 @@
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export const SITE = {
   name: 'Brine',
   tagline: 'The Pickle Atlas',
   description:
     'A deep field guide to the pickled world: 53 pickles, the science of fermentation, food-safety rules, and tested recipes from every continent.',
-  url: 'https://shubhamtatvamasi.com',
-  base: '/pickles',
+  url: import.meta.env.SITE.replace(/\/$/, ''),
   author: 'Shubham Tatvamasi',
   repo: 'https://github.com/shubhamtatvamasi/pickles',
 } as const;
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Prefix an internal path with the Astro base path. */
 export function url(path = '/'): string {

@@ -50,9 +50,9 @@ export const vinegarRecipes: Recipe[] = [
       },
     ],
     notes: [
-      'Do not dilute the vinegar. If you want a milder pickle, add sugar, not water.',
+      'Do not alter the vinegar, water or cucumber proportions in this refrigerator recipe. For a milder pickle, use a recipe formulated for that balance rather than adding water.',
       'A grape leaf in each jar helps keep the pickles crisp.',
-      'These are refrigerator pickles. They are not shelf-stable without water-bath processing.',
+      'Do not water-bath this recipe as a shortcut to shelf stability. For a canned version, use a complete tested NCHFP or university-extension recipe and its exact processing directions.',
     ],
     storage: 'Refrigerate. Keeps about 1 month; best within 2 weeks.',
     safety:
@@ -63,7 +63,6 @@ export const vinegarRecipes: Recipe[] = [
       'For spicy pickles, add a sliced jalapeño or serrano.',
     ],
     tags: ['quick', 'refrigerator', 'dill', 'beginner'],
-    pickleSlug: 'half-sour',
     featured: true,
     prepTime: 'PT20M',
     cookTime: 'PT5M',
@@ -98,7 +97,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Large bowl', 'Colander', 'Stock pot', '4 pint jars', 'Water-bath canner (optional)'],
+    equipment: ['Large bowl', 'Colander', 'Stock pot', '4 pint jars'],
     steps: [
       {
         title: 'Salt the vegetables',
@@ -113,23 +112,22 @@ export const vinegarRecipes: Recipe[] = [
         text: 'Add the cucumbers and onions to the brine and return to a boil. Remove from heat. Pack into hot jars, cover with brine, and leave 1 cm of headspace.',
       },
       {
-        title: 'Seal and process',
-        text: 'Seal the jars. For shelf-stable pickles, process in a boiling-water bath for 10 minutes (pints) at sea level, adding 1 minute per 1,000 ft of altitude. For refrigerator pickles, cool and refrigerate instead.',
+        title: 'Seal and chill',
+        text: 'Seal the jars, let them cool and refrigerate. This recipe is refrigerator-only. For a shelf-stable version, use a complete tested NCHFP or university-extension bread-and-butter recipe. Processing adjustments are specific to the product, jar size and process; use that recipe’s exact altitude table rather than a generic minutes-per-altitude rule.',
       },
       {
         title: 'Wait',
-        text: 'Let the jars cool and rest for at least 24 hours before eating. The flavor improves for a week.',
+        text: 'Let the jars rest in the fridge for at least 24 hours before eating. The flavor improves for a week.',
       },
     ],
     notes: [
       'A crinkle cutter makes the classic ridged chip, but a sharp knife is fine.',
       'Do not skip the salt-and-ice step. It is what keeps the chips crunchy.',
-      'If the brine does not cover the pickles, top up with a 1:1 vinegar-water mixture.',
+      'If the brine does not cover the pickles, make more with the same proportions of vinegar, sugar and spices; do not top up with water or a different vinegar-water mixture.',
     ],
-    storage:
-      'Processed jars keep for 1 year in a cool, dark place; refrigerate after opening. Refrigerator pickles keep 1 month.',
+    storage: 'Refrigerate. Keeps 1 month.',
     safety:
-      'Use 5% vinegar and do not reduce the amount. If water-bath processing, follow the time for your altitude and jar size.',
+      'Use vinegar labeled 5% acidity and keep the vinegar and produce proportions unchanged. Keep the jars refrigerated.',
     variations: [
       'Add 1/2 tsp ground ginger for a warmer spice note.',
       'Use cider vinegar for a darker, fruitier pickle.',
@@ -155,7 +153,7 @@ export const vinegarRecipes: Recipe[] = [
     intro:
       'Giardiniera means “garden,” and the recipe is a template: firm vegetables, a sharp brine, oregano and chili. The Italian version is bright and vinegary, an antipasto. The Chicago version drains the brine and covers everything in oil, which makes it hotter, richer and completely addictive on a beef sandwich.',
     whyItWorks:
-      'A 1:1 vinegar-water brine with 5% vinegar is acidic enough to preserve the vegetables in the fridge and, with processing, on the shelf. Salting the vegetables first firms them and seasons them. Oregano and chili infuse the brine and coat the vegetables.',
+      'A 1:1 vinegar-water brine made with 5% vinegar preserves the vegetables in the fridge. Salting the vegetables first firms them and seasons them. Oregano and chili infuse the brine and coat the vegetables. This recipe is not a validated canning process.',
     ingredients: [
       {
         items: [
@@ -176,7 +174,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Large pot', '3 pint jars', 'Water-bath canner (optional)', 'Colander'],
+    equipment: ['Large pot', '3 pint jars', 'Colander'],
     steps: [
       {
         title: 'Salt the vegetables',
@@ -195,8 +193,8 @@ export const vinegarRecipes: Recipe[] = [
         text: 'Pack the vegetables into jars and cover with the hot brine, leaving 1 cm of headspace. Seal.',
       },
       {
-        title: 'Process or refrigerate',
-        text: 'For shelf-stable jars, water-bath process for 10 minutes at sea level. For refrigerator pickles, cool and refrigerate for at least 3 days.',
+        title: 'Chill',
+        text: 'Cool and refrigerate for at least 3 days. For shelf-stable giardiniera, follow a complete tested NCHFP or university-extension recipe instead of adding a processing step to this one.',
       },
       {
         title: 'Chicago style',
@@ -209,7 +207,7 @@ export const vinegarRecipes: Recipe[] = [
       'For Chicago style, use a neutral oil or olive oil, but keep it refrigerated.',
     ],
     storage:
-      'Processed jars keep 1 year; refrigerate after opening. Refrigerator version keeps 1 month. Oil-packed Chicago style keeps 2 weeks refrigerated.',
+      'Refrigerate. Keeps 1 month. Oil-packed Chicago style keeps 2 weeks refrigerated.',
     safety:
       'If packing in oil, keep refrigerated and use within 2 weeks. Oil without acid and refrigeration can create a botulism risk.',
     variations: [
@@ -232,7 +230,7 @@ export const vinegarRecipes: Recipe[] = [
     difficulty: 'Easy',
     activeTime: '10 minutes',
     totalTime: '30 minutes',
-    yield: '1 pint jar',
+    yield: '2 pint jars',
     intro:
       'If you keep one jar in the fridge, make it this one. Red onions turn a shocking pink in a hot vinegar brine and soften just enough to lose their raw bite. They go on tacos, sandwiches, grain bowls, eggs, and anything that needs acid and color.',
     whyItWorks:
@@ -251,11 +249,11 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Saucepan', '1 pint jar', 'Knife or mandoline'],
+    equipment: ['Saucepan', '2 pint jars', 'Knife or mandoline'],
     steps: [
       {
         title: 'Slice',
-        text: 'Slice the onions as thinly as you can. Pack them into a clean jar with the peppercorns, bay leaf and garlic.',
+        text: 'Slice the onions as thinly as you can. Divide them between two clean pint jars with the peppercorns, bay leaf and garlic.',
       },
       {
         title: 'Heat the brine',
@@ -263,7 +261,7 @@ export const vinegarRecipes: Recipe[] = [
       },
       {
         title: 'Pour',
-        text: 'Pour the hot brine over the onions, filling the jar to the top. Press the onions down so they are submerged.',
+        text: 'Use enough hot brine to cover the onions in each jar while leaving 1 cm of headspace; you may not need it all. Press the onions down so they are submerged.',
       },
       {
         title: 'Cool',
@@ -272,8 +270,8 @@ export const vinegarRecipes: Recipe[] = [
     ],
     notes: [
       'A mandoline makes a difference. Thin slices pickle faster and look better.',
-      'Use a clean jar and keep the onions submerged.',
-      'The brine can be reused once for a second batch, but it will be weaker.',
+      'Use clean jars and keep the onions submerged.',
+      'Do not reuse brine that has already held vegetables. Make fresh brine at the recipe proportions for another batch.',
     ],
     storage: 'Refrigerate. Keeps 2–3 weeks.',
     safety:
@@ -330,7 +328,7 @@ export const vinegarRecipes: Recipe[] = [
       },
       {
         title: 'Wait',
-        text: 'Seal and store in a cool, dark place for at least 3 weeks. Refrigerate after opening.',
+        text: 'Seal and refrigerate for at least 3 weeks before eating. Keep the jars refrigerated after opening.',
       },
     ],
     notes: [
@@ -338,9 +336,9 @@ export const vinegarRecipes: Recipe[] = [
       'Do not use pickled onions immediately. They need time to mellow.',
       'A little sugar is important; malt vinegar is harsh without it.',
     ],
-    storage: 'Unopened jars keep for 6 months in a cool, dark place. Refrigerate after opening.',
+    storage: 'Refrigerate for at least 3 weeks before eating and keep refrigerated afterward.',
     safety:
-      'Use 5% malt vinegar and keep the onions covered. These are not water-bath processed in this recipe; store cool and dark, and refrigerate after opening.',
+      'Use 5% malt vinegar and keep the onions covered. Do not store these jars at room temperature; this recipe provides no validated canning process.',
     variations: [
       'Add 1 tsp black peppercorns and 2 bay leaves.',
       'Use cider vinegar for a lighter color and a sharper bite.',
@@ -361,7 +359,7 @@ export const vinegarRecipes: Recipe[] = [
     difficulty: 'Medium',
     activeTime: '30 minutes',
     totalTime: '2 weeks',
-    yield: '3 half-pint jars',
+    yield: 'About 3 pints (6 half-pint jars)',
     intro:
       'Cornichons are a size as much as a recipe: cucumbers picked at 2–4 cm, before they are fully formed. They are salted, packed with tarragon, shallot and spice, and covered in white wine vinegar. The result is a sharp, herbal, impossibly crunchy pickle that makes pâté taste better.',
     whyItWorks:
@@ -382,7 +380,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Large bowl', '3 half-pint jars', 'Saucepan', 'Water-bath canner (optional)'],
+    equipment: ['Large bowl', '6 half-pint jars', 'Saucepan'],
     steps: [
       {
         title: 'Salt',
@@ -394,11 +392,11 @@ export const vinegarRecipes: Recipe[] = [
       },
       {
         title: 'Pack',
-        text: 'Pack the gherkins into jars with the shallots and a sprig of tarragon. Pour over the hot brine, covering completely.',
+        text: 'Pack the gherkins into jars with the shallots and tarragon. Use enough hot brine to cover them while leaving 1 cm of headspace; you may not need it all.',
       },
       {
         title: 'Seal and wait',
-        text: 'Seal and let cool. Refrigerate for at least 2 weeks before eating. For shelf-stable jars, water-bath process for 10 minutes.',
+        text: 'Seal and let cool. Refrigerate for at least 2 weeks before eating. For a shelf-stable version, use a complete tested NCHFP or university-extension recipe rather than processing this one.',
       },
     ],
     notes: [
@@ -406,9 +404,9 @@ export const vinegarRecipes: Recipe[] = [
       'White wine vinegar should be 5% acidity. Do not use homemade vinegar of unknown strength.',
       'The tarragon will darken over time; that is normal.',
     ],
-    storage: 'Refrigerate for 2 weeks before eating. Keeps 2 months refrigerated; processed jars keep 1 year.',
+    storage: 'Refrigerate for 2 weeks before eating. Keeps 2 months refrigerated.',
     safety:
-      'Use 5% vinegar and keep the gherkins covered. If water-bath processing, follow tested times for your altitude.',
+      'Use vinegar labeled 5% acidity, keep the vinegar, water and produce proportions unchanged, and keep the gherkins covered and refrigerated.',
     variations: [
       'Add 1 tsp fennel seed for a licorice note.',
       'Use cider vinegar for a rounder flavor.',
@@ -433,7 +431,7 @@ export const vinegarRecipes: Recipe[] = [
     intro:
       'Pickled beets are one of the most useful jars in the fridge: they add color, acid and earthiness to salads, sandwiches and cheese boards. Roasting the beets first concentrates their sugar; the brine does the rest. Wear gloves unless you want pink hands for a day.',
     whyItWorks:
-      'Beets are naturally sweet and low in acid, so they need a properly acidic brine to be shelf-stable. A 1:1 vinegar-water ratio with sugar and salt gives a balanced sweet-sour profile. Cloves and bay add depth without competing with the beet.',
+      'Beets are naturally sweet and low in acid, so this recipe uses a 1:1 vinegar-water brine and refrigeration. Sugar and salt give a balanced sweet-sour profile, while cloves and bay add depth without competing with the beet. Do not assume this brine ratio establishes a safe canning process.',
     ingredients: [
       {
         items: [
@@ -448,7 +446,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Oven or pot', '3 pint jars', 'Saucepan', 'Water-bath canner (optional)', 'Gloves'],
+    equipment: ['Oven or pot', '3 pint jars', 'Saucepan', 'Gloves'],
     steps: [
       {
         title: 'Cook the beets',
@@ -463,8 +461,8 @@ export const vinegarRecipes: Recipe[] = [
         text: 'Pack the beets into jars and cover with the hot brine, leaving 1 cm of headspace. Add a clove and bay leaf to each jar.',
       },
       {
-        title: 'Seal',
-        text: 'Seal and cool. Refrigerate for at least 24 hours. For shelf-stable jars, water-bath process pints for 15 minutes at sea level.',
+        title: 'Seal and chill',
+        text: 'Seal, cool and refrigerate for at least 24 hours. For shelf-stable pickled beets, use a complete tested NCHFP or university-extension recipe and its exact processing and altitude instructions; do not water-bath this recipe.',
       },
     ],
     notes: [
@@ -472,9 +470,9 @@ export const vinegarRecipes: Recipe[] = [
       'The brine will turn deep red. That is the point.',
       'Use a stainless steel or enamel pot; beets react with aluminum.',
     ],
-    storage: 'Refrigerate; keeps 2 months. Processed jars keep 1 year.',
+    storage: 'Refrigerate; keeps 2 months.',
     safety:
-      'Beets are low-acid, so use 5% vinegar and do not reduce the ratio. If water-bath processing, follow tested times and altitude adjustments.',
+      'Beets are low-acid. Use vinegar labeled 5% acidity, do not alter the vinegar, water or beet proportions, and keep the jars refrigerated.',
     variations: [
       'Add 1 tsp horseradish for a Polish-style beet.',
       'Use red wine vinegar for a darker, more savory pickle.',
@@ -499,7 +497,7 @@ export const vinegarRecipes: Recipe[] = [
     intro:
       'Pickled okra is a Southern bar snack and a bloody mary’s best friend. Small pods stay whole and crisp, with a dill-garlic brine and a hint of chili. The grape leaf is a traditional trick: tannins help keep the okra from turning soft.',
     whyItWorks:
-      'Packing the okra upright keeps the pods intact and makes the jar look good. A 1:1 vinegar-water brine is acidic enough for refrigeration and water-bath processing. The grape leaf adds tannins that inhibit the enzymes that soften the pods.',
+      'Packing the okra upright keeps the pods intact and makes the jar look good. A 1:1 vinegar-water brine is used here with refrigeration, not as a stand-alone basis for canning. The grape leaf adds tannins that inhibit the enzymes that soften the pods.',
     ingredients: [
       {
         items: [
@@ -514,7 +512,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['2 pint jars', 'Saucepan', 'Water-bath canner (optional)'],
+    equipment: ['2 pint jars', 'Saucepan'],
     steps: [
       {
         title: 'Prepare the okra',
@@ -522,11 +520,11 @@ export const vinegarRecipes: Recipe[] = [
       },
       {
         title: 'Brine',
-        text: 'Bring vinegar, water and salt to a boil. Pour over the okra, leaving 1 cm of headspace.',
+        text: 'Bring vinegar, water and salt to a boil. Use enough hot brine to cover the okra while leaving 1 cm of headspace; you will have brine left over.',
       },
       {
-        title: 'Seal',
-        text: 'Seal and cool. Refrigerate for at least a week before eating. For shelf-stable jars, water-bath process pints for 10 minutes at sea level.',
+        title: 'Seal and chill',
+        text: 'Seal, cool and refrigerate for at least a week before eating. For a shelf-stable version, use a complete tested NCHFP or university-extension recipe and its exact processing and altitude instructions.',
       },
     ],
     notes: [
@@ -534,9 +532,9 @@ export const vinegarRecipes: Recipe[] = [
       'Do not pierce the pods; the brine will make them slimy.',
       'The grape leaf is optional but traditional.',
     ],
-    storage: 'Refrigerate; keeps 2 months. Processed jars keep 1 year.',
+    storage: 'Refrigerate; keeps 2 months.',
     safety:
-      'Use 5% vinegar. If water-bath processing, follow tested times for your altitude.',
+      'Use vinegar labeled 5% acidity, keep the vinegar, water and okra proportions unchanged, and keep the jars refrigerated.',
     variations: [
       'Add a dried chili or a slice of jalapeño.',
       'Use cider vinegar for a softer flavor.',
@@ -561,7 +559,7 @@ export const vinegarRecipes: Recipe[] = [
     intro:
       'Escabeche is the Mexican pickle you have seen on every taqueria counter: jalapeños, carrots, onions and garlic in a sharp, oregano-scented brine. The chilies keep their heat but lose their raw edge, and the carrots become the surprise favorite. Spoon the brine over everything.',
     whyItWorks:
-      'A quick simmer softens the vegetables and infuses the brine without making them mushy. The vinegar is strong enough to preserve the vegetables in the fridge and, with processing, on the shelf. Oregano and bay give the pickle its distinctive herbal backbone.',
+      'A quick simmer softens the vegetables and infuses the brine without making them mushy. The vinegar brine preserves the vegetables in the fridge; this recipe does not provide a validated canning process. Oregano and bay give the pickle its distinctive herbal backbone.',
     ingredients: [
       {
         items: [
@@ -578,7 +576,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Saucepan', '2 pint jars', 'Water-bath canner (optional)'],
+    equipment: ['Saucepan', '2 pint jars'],
     steps: [
       {
         title: 'Simmer',
@@ -589,8 +587,8 @@ export const vinegarRecipes: Recipe[] = [
         text: 'Pack the vegetables into jars, cover with the hot brine, and add a little olive oil to each jar if using. Leave 1 cm of headspace.',
       },
       {
-        title: 'Seal',
-        text: 'Seal and cool. Refrigerate for at least 24 hours. For shelf-stable jars, water-bath process pints for 10 minutes at sea level.',
+        title: 'Seal and chill',
+        text: 'Seal, cool and refrigerate for at least 24 hours. For shelf-stable escabeche, use a complete tested NCHFP or university-extension recipe rather than adding a water-bath step to this one.',
       },
     ],
     notes: [
@@ -598,7 +596,7 @@ export const vinegarRecipes: Recipe[] = [
       'The oil is traditional in small amounts but can cloud the brine. Keep refrigerated if using it.',
       'The carrots are best after a few days, once they have absorbed the brine.',
     ],
-    storage: 'Refrigerate; keeps 1 month. Processed jars keep 1 year.',
+    storage: 'Refrigerate; keeps 1 month, or use within 2 weeks if adding oil.',
     safety:
       'Use 5% vinegar. If adding oil, keep the jars refrigerated and use within 2 weeks; oil can create an anaerobic environment.',
     variations: [
@@ -747,7 +745,7 @@ export const vinegarRecipes: Recipe[] = [
     intro:
       'Pickled eggs are a pub snack, a salad ingredient and a beautiful thing to open in the fridge. The beet turns the whites pink at the edges and the yolks stay bright. The brine is sweet-sour, with bay and peppercorn, and the eggs take three days to absorb it.',
     whyItWorks:
-      'Hard-boiled eggs are a low-acid food, so they need a strongly acidic brine and refrigeration. The 1:1 vinegar-water ratio with salt and sugar is safe and balanced. The beet is for color and a little earthiness, not preservation.',
+      'Hard-boiled eggs are a low-acid food, so they need an acidic brine and refrigeration. This recipe uses a 2:1 vinegar-to-water ratio with salt and sugar. The beet is for color and a little earthiness, not preservation; refrigeration remains essential.',
     ingredients: [
       {
         items: [
@@ -882,7 +880,7 @@ export const vinegarRecipes: Recipe[] = [
     intro:
       'Watermelon rind pickle is an old Southern preserve that turns a throwaway into something jewel-like. The white rind is salted, simmered in a spiced syrup, and jarred. It is sweet, sour and aromatic, and it belongs on a plate with ham or sharp cheese.',
     whyItWorks:
-      'Salting the rind draws out water and firms it. Simmering in a sugar-vinegar syrup replaces that water with syrup, making the rind translucent and shelf-stable. The cinnamon and cloves give it a warm, holiday flavor.',
+      'Salting the rind draws out water and firms it. Simmering in a sugar-vinegar syrup replaces that water with syrup, making the rind translucent. The cinnamon and cloves give it a warm, holiday flavor. This version is kept refrigerated; the syrup alone does not establish shelf stability.',
     ingredients: [
       {
         items: [
@@ -897,7 +895,7 @@ export const vinegarRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['Large bowl', 'Stock pot', '3 pint jars', 'Water-bath canner (optional)'],
+    equipment: ['Large bowl', 'Stock pot', '3 pint jars'],
     steps: [
       {
         title: 'Salt the rind',
@@ -912,8 +910,8 @@ export const vinegarRecipes: Recipe[] = [
         text: 'Pack the rind into jars with the syrup and spices, leaving 1 cm of headspace. Seal.',
       },
       {
-        title: 'Process',
-        text: 'Water-bath process pints for 10 minutes at sea level, or cool and refrigerate.',
+        title: 'Chill',
+        text: 'Cool and refrigerate. For a shelf-stable watermelon-rind pickle, use a complete tested NCHFP or university-extension recipe and its exact processing and altitude instructions instead of processing this version.',
       },
     ],
     notes: [
@@ -921,9 +919,9 @@ export const vinegarRecipes: Recipe[] = [
       'The rind should be translucent, not falling apart.',
       'The syrup will thicken as it cools. That is normal.',
     ],
-    storage: 'Processed jars keep 1 year; refrigerate after opening. Refrigerator version keeps 2 months.',
+    storage: 'Refrigerate. Keeps 2 months.',
     safety:
-      'Use 5% vinegar and follow water-bath times for your altitude. Do not reduce the sugar or vinegar; both are part of the preservation.',
+      'Use vinegar labeled 5% acidity and do not alter the vinegar, water or rind proportions. Keep the jars refrigerated; do not treat this recipe as shelf-stable.',
     variations: [
       'Add 1 tsp grated ginger.',
       'Use cider vinegar for a warmer flavor.',

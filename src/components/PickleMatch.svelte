@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tick } from 'svelte';
+
   interface MatchPickle {
     slug: string;
     name: string;
@@ -25,6 +27,7 @@
   let eat = $state<Eat | null>(null);
   let time = $state<Time | null>(null);
   let pleasure = $state<Pleasure | null>(null);
+  let heading: HTMLHeadingElement | undefined = $state();
 
   const questions = [
     {
@@ -104,19 +107,24 @@
     [...pickles].sort((a, b) => score(b) - score(a)).slice(0, 3),
   );
 
+  async function focusHeading() {
+    await tick();
+    heading?.focus();
+  }
+
   function choose(value: string) {
     if (step === 0) eat = value as Eat;
     if (step === 1) time = value as Time;
-    if (step === 2) {
-      pleasure = value as Pleasure;
-      step = 3;
-      return;
-    }
+    if (step === 2) pleasure = value as Pleasure;
     step += 1;
+    void focusHeading();
   }
 
   function back() {
-    if (step > 0) step -= 1;
+    if (step > 0) {
+      step -= 1;
+      void focusHeading();
+    }
   }
 
   function reset() {
@@ -124,6 +132,7 @@
     eat = null;
     time = null;
     pleasure = null;
+    void focusHeading();
   }
 
   const labels = ['Closest jar', 'Also worth a look', 'Wildcard'];
@@ -136,7 +145,7 @@
       <div class="bar"><span style={`width:${((step + 1) / 3) * 100}%`}></span></div>
     </div>
 
-    <h3>{questions[step].title}</h3>
+    <h3 bind:this={heading} tabindex="-1">{questions[step].title}</h3>
     <p class="hint">{questions[step].hint}</p>
 
     <div class="options">
@@ -153,7 +162,7 @@
     {/if}
   {:else}
     <div class="results-head">
-      <p class="mono">Your three jars</p>
+      <h3 bind:this={heading} class="mono" tabindex="-1">Your three jars</h3>
       <button class="back" onclick={reset}>Start over ↺</button>
     </div>
 

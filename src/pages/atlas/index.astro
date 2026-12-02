@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import PickleCard from '../../components/PickleCard.astro';
 import AtlasExplorer from '../../components/AtlasExplorer.svelte';
 import { allPickles, regionCounts } from '../../data/pickles';
-import { METHOD_STYLES, url } from '../../lib/site';
+import { METHOD_STYLES, canonical, url } from '../../lib/site';
 
 const items = allPickles.map((p) => ({
   slug: p.slug,
@@ -28,7 +28,7 @@ const jsonld = {
     '@type': 'ListItem',
     position: i + 1,
     name: p.name,
-    url: `${Astro.site}${url(`/atlas/${p.slug}/`)}`,
+    url: canonical(`/atlas/${p.slug}/`),
   })),
 };
 ---

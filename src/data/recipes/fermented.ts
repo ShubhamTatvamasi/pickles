@@ -12,7 +12,7 @@ export const fermentedRecipes: Recipe[] = [
     totalTime: '3–4 weeks',
     yield: '1 gallon (about 4 quarts)',
     intro:
-      'This is the old way: cucumbers, salt water, dill and garlic, left alone until lactic acid does the work. The brine is strong by modern home standards because it is a tested preservation ratio, not a flavor preference. The reward is a pickle that tastes of the barrel, with a sourness that builds slowly and a crunch that survives for months.',
+      'This is the old way: cucumbers, salt water, dill and garlic, left alone until lactic acid does the work. The brine is strong by modern home standards because it is a traditional preservation ratio, not a flavor preference. The reward is a pickle that tastes of the barrel, with a sourness that builds slowly and a crunch that survives for months.',
     whyItWorks:
       'Salt pulls water out of the cucumber and creates an environment where lactic acid bacteria outcompete spoilage organisms. The small amount of vinegar lowers the starting pH, giving the good bacteria a head start. Keeping the cucumbers under the brine excludes oxygen, which is what mold and many spoilage microbes need.',
     ingredients: [
@@ -66,7 +66,7 @@ export const fermentedRecipes: Recipe[] = [
       },
       {
         title: 'Finish',
-        text: 'When the pickles are sour to your liking, remove the weight and aromatics, cover the jar, and refrigerate. They keep for several months in the fridge. For shelf-stable jars, pack into jars with fresh brine and process in a boiling-water bath (pints 10 minutes, quarts 15 minutes at sea level).',
+        text: 'When the pickles are sour to your liking, remove the weight and aromatics, cover the jar, and refrigerate. They keep for several months in the fridge. Do not repack this batch into fresh brine for canning. For shelf-stable fermented pickles, use a complete tested NCHFP or university-extension recipe with its own brine, packing, processing-time and altitude instructions.',
       },
     ],
     notes: [
@@ -77,9 +77,9 @@ export const fermentedRecipes: Recipe[] = [
       'Soft pickles usually mean warm fermentation, old cucumbers, or cucumbers that were not kept submerged.',
     ],
     storage:
-      'Refrigerate after fermentation. Unopened water-bath-processed jars keep for a year in a cool, dark place; refrigerate after opening.',
+      'Refrigerate after fermentation and keep refrigerated. They keep for several months in the fridge.',
     safety:
-      'Keep cucumbers fully submerged. Discard the batch if you see fuzzy mold (not just white film), if the brine is pink or slimy, or if the pickles are soft and smell off. Fermented pickles should reach a pH of 4.6 or below; a pH meter takes the guesswork out.',
+      'Keep cucumbers fully submerged. Discard the entire batch for fuzzy mold (not just a thin white film), pink or slimy brine, soft or slippery pickles, or a putrid smell. Do not rely on a normal smell or taste to rescue a questionable batch. Fermented pickles should reach a pH of 4.6 or below; a pH meter does not replace a tested process.',
     variations: [
       'Add 1 tbsp mustard seed and 1 tsp black peppercorns for a deli-style spice note.',
       'Use 1 tbsp dill seed instead of fresh heads if dill is out of season.',
@@ -101,7 +101,7 @@ export const fermentedRecipes: Recipe[] = [
     difficulty: 'Easy',
     activeTime: '20 minutes',
     totalTime: '4–6 days',
-    yield: '1 quart',
+    yield: 'About 2 quarts',
     intro:
       'A half-sour is a pickle caught in the middle: fermented enough to be tangy and fizzy, but still bright green and crunchier than a full sour. This is the pickle that sits on a deli table before the sandwich arrives. The brine is lighter than a barrel brine, so it moves fast and needs the fridge sooner.',
     whyItWorks:
@@ -119,15 +119,15 @@ export const fermentedRecipes: Recipe[] = [
         ],
       },
     ],
-    equipment: ['1-quart glass jar', 'Small glass weight', 'Kitchen scale', 'Cloth cover or airlock'],
+    equipment: ['2 quart glass jars', 'Small glass weights', 'Kitchen scale', 'Cloth covers or airlocks'],
     steps: [
       {
         title: 'Trim',
-        text: 'Wash the cucumbers and cut off the blossom ends. Leave the stem end intact. Pack them into a clean quart jar with the garlic, dill, peppercorns and grape leaf.',
+        text: 'Wash the cucumbers and cut off the blossom ends. Leave the stem end intact. Divide the cucumbers, garlic, dill, peppercorns and grape leaf between two clean quart jars.',
       },
       {
         title: 'Brine',
-        text: 'Dissolve 52 g salt in 1.5 L water. Pour over the cucumbers, leaving 3 cm of headspace. Weigh the cucumbers down so they stay under the liquid.',
+        text: 'Dissolve 52 g salt in 1.5 L water. Use enough brine to cover the cucumbers in each jar while leaving 3 cm of headspace; you may not need it all. Weigh the cucumbers down so they stay under the liquid.',
       },
       {
         title: 'Ferment briefly',
@@ -135,7 +135,7 @@ export const fermentedRecipes: Recipe[] = [
       },
       {
         title: 'Chill',
-        text: 'When the pickle is where you want it, seal the jar and refrigerate. The fermentation will slow but not stop, so eat within 3–4 weeks for the crispest texture.',
+        text: 'When the pickles are where you want them, seal the jars and refrigerate. The fermentation will slow but not stop, so eat within 3–4 weeks for the crispest texture.',
       },
     ],
     notes: [
@@ -145,7 +145,7 @@ export const fermentedRecipes: Recipe[] = [
     ],
     storage: 'Refrigerate after 5 days. Keeps 3–4 weeks.',
     safety:
-      'Keep the cucumbers submerged and use clean equipment. Discard if there is fuzzy mold, a pink brine, or a rotten smell. The final pickle should taste sour, not just salty.',
+      'Keep the cucumbers submerged and use clean equipment. Discard the entire batch if there is fuzzy mold, pink brine, soft or slimy pickles, or a rotten smell; do not use smell or taste to override those signs. The final pickle should taste sour, not just salty.',
     variations: [
       'Add a dried chili for a spicy half-sour.',
       'Use 1 tbsp pickling spice in place of peppercorns.',
@@ -233,7 +233,7 @@ export const fermentedRecipes: Recipe[] = [
     ],
     storage: 'Refrigerate after 1–2 days. Keeps for several months; flavor deepens and sourness increases.',
     safety:
-      'Use clean jars and keep the kimchi submerged under its own liquid. Discard if there is fuzzy mold, a slimy texture, or a putrid smell. Kimchi should smell sour and funky, not rotten.',
+      'Use clean jars and keep the kimchi submerged under its own liquid. Discard the entire batch if there is fuzzy mold, a slimy texture, or a putrid smell. Kimchi should smell sour and funky, not rotten.',
     variations: [
       'Add 1/2 cup julienned carrot for color.',
       'Use pear instead of sugar for a fruitier paste.',
@@ -299,12 +299,12 @@ export const fermentedRecipes: Recipe[] = [
     ],
     notes: [
       'Do not add water unless the cabbage is old and dry. The salt should draw enough liquid on its own.',
-      'A white film (kahm yeast) is harmless. Fuzzy mold is not; remove the top layer and check the smell.',
+      'A thin white film (kahm yeast) can be skimmed off. Fuzzy mold is different: discard the entire batch and do not taste it.',
       'Use a clean fork or weight, not your fingers, to press the cabbage down.',
     ],
     storage: 'Refrigerate after fermentation. Keeps 4–6 months in a cold fridge.',
     safety:
-      'Keep the cabbage under the brine at all times. Discard if there is fuzzy mold, a pink or black discoloration, or a putrid smell. Finished sauerkraut should be sour and smell like cabbage, not like rot.',
+      'Keep the cabbage under the brine at all times. Discard the entire batch for fuzzy mold, unexplained pink or black discoloration, a slimy texture, or a putrid smell. Pink from added beet or red cabbage is an expected pigment change, not spoilage by itself. Finished sauerkraut should be sour and smell like cabbage, not like rot.',
     variations: [
       'Add grated apple or beet for a sweeter, pinker kraut.',
       'Use red cabbage for a vivid magenta version.',
@@ -385,7 +385,7 @@ export const fermentedRecipes: Recipe[] = [
     ],
     storage: 'Refrigerate after 1–2 days. Best within 2 weeks.',
     safety:
-      'Keep the stuffed cucumbers packed tightly and submerged in their own liquid. Discard if there is fuzzy mold or a slimy, off-smelling texture.',
+      'Keep the stuffed cucumbers packed tightly and submerged in their own liquid. Discard the entire batch for fuzzy mold, soft or slimy cucumbers, or a putrid smell; do not use a normal smell or taste to decide whether questionable pickles are safe.',
     variations: [
       'Add julienned carrot to the stuffing.',
       'Use less gochugaru for a milder version.',
@@ -400,7 +400,7 @@ export const fermentedRecipes: Recipe[] = [
   {
     slug: 'mango-achar',
     title: 'North Indian Mango Achar',
-    subtitle: 'Raw mango, mustard oil and sun. A pickle that improves for years.',
+    subtitle: 'Raw mango, mustard oil, sun and a bold mix of spices.',
     cuisine: 'Indian',
     method: 'Oil',
     difficulty: 'Project',
@@ -408,9 +408,9 @@ export const fermentedRecipes: Recipe[] = [
     totalTime: '3–4 weeks',
     yield: 'About 1.5 kg',
     intro:
-      'Mango achar is a summer project, and it rewards patience. Raw mango is salted, dried briefly, then packed with toasted spices and mustard oil. The jar goes into the sun for weeks, where the mango softens and the oil takes on the color and perfume of the spices. A well-made jar lasts for a year or more.',
+      'Mango achar is a summer project, and it rewards patience. Raw mango is salted, dried briefly, then packed with toasted spices and mustard oil. The jar goes into the sun for weeks, where the mango softens and the oil takes on the color and perfume of the spices. Once cured, the jar belongs in the fridge, not the pantry.',
     whyItWorks:
-      'Salt draws water out of the mango, lowering water activity. Mustard oil forms a protective layer on the surface, excluding oxygen. The spices, especially mustard and fenugreek, have antimicrobial properties. The sun provides gentle warmth that speeds the curing without cooking the fruit.',
+      'Salt draws water out of the mango and seasons it. Mustard oil coats the fruit and carries the spice aromas, while the sun provides gentle warmth for this traditional cure. These steps do not establish a validated process for room-temperature storage, so keep the finished pickle refrigerated.',
     ingredients: [
       {
         heading: 'Mango',
@@ -470,12 +470,12 @@ export const fermentedRecipes: Recipe[] = [
       'Everything must be dry: jar, spoon, mango surface. Water is the enemy.',
       'Mustard oil is traditional, but any neutral oil can be used. Do not use olive oil; it solidifies in the fridge.',
       'If the oil level drops below the mango, top up with more cooled mustard oil.',
-      'A little white film on the surface is harmless. Mold is not.',
+      'Do not skim fuzzy mold from the surface and keep the rest; discard the entire batch.',
     ],
     storage:
-      'Keep in a cool, dark place for up to a year. Refrigerate after opening. Always use a dry spoon.',
+      'Refrigerate the finished pickle and keep it refrigerated after opening. Always use a dry spoon.',
     safety:
-      'The oil layer and salt are the preservation system. Do not reduce either. Discard if there is fuzzy mold, a sour off-smell, or bubbles that keep rising after the first week.',
+      'Salt and oil alone do not make this pickle shelf-stable; keep the finished pickle refrigerated. Discard the entire batch for fuzzy mold, a putrid or otherwise off smell, or bubbles that keep rising after the first week.',
     variations: [
       'Add 1 tbsp crushed dried red chili for more heat.',
       'Use 1 tbsp mustard seed oil and 1 tbsp sesame oil for a softer flavor.',
@@ -501,7 +501,7 @@ export const fermentedRecipes: Recipe[] = [
     intro:
       'This is the lime pickle that makes a plate of rice feel like a meal. Limes are salted until soft, then cooked with chili, mustard seed, curry leaf and asafoetida in sesame oil. The peel stays slightly bitter, the flesh turns jammy, and the oil carries the spice into everything it touches.',
     whyItWorks:
-      'Salt softens the lime peel and preserves the fruit before cooking. The oil and salt together create an environment where mold cannot grow. Cooking the pickle after salting drives off water and concentrates the flavor, while the curry leaf and asafoetida add aroma and digestive bitterness.',
+      'Salt softens the lime peel before cooking. Cooking drives off water and concentrates the flavor, while the oil carries the aromas of the curry leaf, asafoetida and spices. Salt and oil alone do not establish a shelf-stable process, so the finished pickle needs refrigeration.',
     ingredients: [
       {
         heading: 'Limes',
@@ -545,7 +545,7 @@ export const fermentedRecipes: Recipe[] = [
       },
       {
         title: 'Jar and mature',
-        text: 'Cool slightly, then pack into dry jars. Pour a little oil over the top. Leave for a week before eating, and refrigerate after opening.',
+        text: 'Cool completely, then pack into dry jars and pour a little oil over the top. Cover and refrigerate for a week before eating; keep refrigerated thereafter.',
       },
     ],
     notes: [
@@ -553,9 +553,9 @@ export const fermentedRecipes: Recipe[] = [
       'Use a non-reactive pan; aluminum will react with the acid.',
       'The pickle will darken over time. That is normal.',
     ],
-    storage: 'Cool, dark place for up to a year. Refrigerate after opening.',
+    storage: 'Refrigerate after cooking and keep refrigerated, including after opening.',
     safety:
-      'Keep the pickle covered with oil. Discard if there is fuzzy mold, a fizzy ferment, or a metallic smell. Use dry spoons only.',
+      'Keep the finished pickle refrigerated; do not store it at room temperature. Discard the entire batch for fuzzy mold, unexpected fizz, or a putrid or metallic smell. Use dry spoons only.',
     variations: [
       'Use 1 tbsp black mustard seed for a sharper note.',
       'Add 2 dried red chilies for more heat.',

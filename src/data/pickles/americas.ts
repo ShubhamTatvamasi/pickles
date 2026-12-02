@@ -97,7 +97,7 @@ export const americas: Pickle[] = [
       'Slice cucumbers and onion; salt for 1–2 hours and drain.',
       'Make a brine of vinegar, sugar, turmeric, mustard seed and celery seed.',
       'Bring the brine to a boil, add the vegetables, and remove from heat.',
-      'Pack into jars and refrigerate; for shelf-stable jars, water-bath process.',
+      'Pack into jars and refrigerate. For shelf storage, follow a complete tested recipe and its processing instructions.',
     ],
     eat: [
       'On a burger or pulled pork sandwich',
@@ -133,7 +133,7 @@ export const americas: Pickle[] = [
       'Pack small okra pods upright into jars with garlic, dill, chili and a grape leaf.',
       'Make a brine of vinegar, water and salt, and bring to a boil.',
       'Pour over the okra, leaving headspace, and seal.',
-      'Refrigerate for at least a week, or water-bath process for shelf stability.',
+      'Refrigerate for at least a week. For shelf storage, follow a complete tested recipe and its processing instructions.',
     ],
     eat: [
       'As a bloody mary garnish',
@@ -205,7 +205,7 @@ export const americas: Pickle[] = [
       'Chop green tomatoes, cabbage, onion and pepper; salt overnight.',
       'Drain and rinse, then combine with vinegar, sugar and spices.',
       'Simmer until thick and glossy.',
-      'Pack into jars and water-bath process, or refrigerate.',
+      'Pack into jars and refrigerate, or follow a complete tested relish recipe for shelf storage.',
     ],
     eat: [
       'Over pinto beans and cornbread',
@@ -276,7 +276,7 @@ export const americas: Pickle[] = [
       'Peel the green skin from watermelon rind and cut the white part into strips.',
       'Salt the rind overnight, then rinse.',
       'Simmer in vinegar, sugar, cinnamon, cloves and lemon until translucent.',
-      'Pack into jars and refrigerate or water-bath process.',
+      'Pack into jars and refrigerate. For shelf storage, use a complete tested recipe and its processing instructions.',
     ],
     eat: [
       'With ham or roast pork',

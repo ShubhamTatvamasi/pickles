@@ -6,36 +6,48 @@
 
   let { nav, current }: { nav: NavItem[]; current: string } = $props();
   let open = $state(false);
+  let dialog: HTMLDialogElement | undefined = $state();
   let closeButton: HTMLButtonElement | undefined = $state();
   let burger: HTMLButtonElement | undefined = $state();
+  let wasOpen = false;
 
   function close() {
     open = false;
   }
 
-  function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') close();
+  function isActive(href: string) {
+    return current === href || current.startsWith(href.replace(/\/$/, '') + '/');
   }
 
-  let wasOpen = false;
+  function onDialogClick(event: MouseEvent) {
+    if (event.target !== dialog || !dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    const outside =
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom;
+    if (outside) close();
+  }
 
   $effect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open !== wasOpen) {
-      wasOpen = open;
-      if (open) {
-        closeButton?.focus();
-      } else {
-        burger?.focus();
-      }
+
+    if (open && dialog && !dialog.open) {
+      dialog.showModal();
+      closeButton?.focus();
+    } else if (!open && dialog?.open) {
+      dialog.close();
     }
+
+    if (!open && wasOpen) burger?.focus();
+    wasOpen = open;
+
     return () => {
       document.body.style.overflow = '';
     };
   });
 </script>
-
-<svelte:window onkeydown={onKeydown} />
 
 <button
   bind:this={burger}
@@ -51,31 +63,36 @@
   <span class:open></span>
 </button>
 
-{#if open}
-  <div class="scrim" onclick={close} aria-hidden="true"></div>
-  <div id="mobile-menu" class="sheet" role="dialog" aria-modal="true" aria-label="Site menu">
-    <div class="sheet__head">
-      <span class="mono">Menu</span>
-      <button bind:this={closeButton} class="sheet__close" type="button" onclick={close} aria-label="Close menu">Close ×</button>
-    </div>
-    <nav aria-label="Mobile">
-      {#each nav as item, i}
-        <a
-          href={item.href}
-          class:active={current === item.href || current.startsWith(item.href.replace(/\/$/, '') + '/')}
-          onclick={close}
-        >
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
-          {item.label}
-        </a>
-      {/each}
-    </nav>
-    <div class="sheet__foot">
-      <a class="btn btn--primary" href={nav[0]?.href ?? '/'} onclick={close}>Browse all pickles</a>
-      <p class="small muted">Fifty-three pickles. Eight regions. One very old technology.</p>
-    </div>
+<dialog
+  bind:this={dialog}
+  id="mobile-menu"
+  class="sheet"
+  aria-label="Site menu"
+  onclick={onDialogClick}
+  onclose={close}
+>
+  <div class="sheet__head">
+    <span class="mono">Menu</span>
+    <button bind:this={closeButton} class="sheet__close" type="button" onclick={close} aria-label="Close menu">Close ×</button>
   </div>
-{/if}
+  <nav aria-label="Mobile">
+    {#each nav as item, i}
+      <a
+        href={item.href}
+        class:active={isActive(item.href)}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        onclick={close}
+      >
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        {item.label}
+      </a>
+    {/each}
+  </nav>
+  <div class="sheet__foot">
+    <a class="btn btn--primary" href={nav[0]?.href ?? '/'} onclick={close}>Browse all pickles</a>
+    <p class="small muted">Fifty-three pickles. Eight regions. One very old technology.</p>
+  </div>
+</dialog>
 
 <style>
   .burger {
@@ -111,28 +128,31 @@
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  .scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgb(10 36 27 / 0.55);
-    backdrop-filter: blur(2px);
-  }
-
   .sheet {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 201;
+    inset: 0 0 0 auto;
     width: min(88vw, 420px);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
     background: var(--paper);
+    color: var(--ink);
+    border: 0;
     border-left: 2px solid var(--ink);
     padding: 1.2rem 1.4rem 2rem;
+    overflow-y: auto;
+  }
+
+  .sheet[open] {
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
     animation: slide 0.28s var(--ease) both;
+  }
+
+  .sheet::backdrop {
+    background: rgb(10 36 27 / 0.55);
+    backdrop-filter: blur(2px);
   }
 
   @keyframes slide {

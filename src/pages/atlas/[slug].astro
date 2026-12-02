@@ -5,7 +5,7 @@ import JarArt from '../../components/JarArt.astro';
 import PickleCard from '../../components/PickleCard.astro';
 import { allPickles, relatedPickles } from '../../data/pickles';
 import { recipeForPickle } from '../../data/recipes';
-import { url } from '../../lib/site';
+import { canonical, url } from '../../lib/site';
 
 export function getStaticPaths() {
   return allPickles.map((pickle) => ({ params: { slug: pickle.slug }, props: { pickle } }));
@@ -26,7 +26,7 @@ const jsonld = {
   '@type': 'Article',
   headline: `${pickle.name} — pickle profile`,
   description: pickle.description,
-  url: `${Astro.site}${url(`/atlas/${pickle.slug}/`)}`,
+  url: canonical(`/atlas/${pickle.slug}/`),
   about: { '@type': 'Thing', name: pickle.name },
   articleSection: 'The Pickle Atlas',
   author: { '@type': 'Person', name: 'Shubham Tatvamasi' },
@@ -61,7 +61,7 @@ const jsonld = {
   </header>
 
   <div class="container detail-grid">
-    <main class="detail-main">
+    <article class="detail-main">
       <section>
         <h2>The story</h2>
         <p class="story">{pickle.story}</p>
@@ -101,7 +101,7 @@ const jsonld = {
           <span class="recipe-cta__arrow" aria-hidden="true">→</span>
         </a>
       )}
-    </main>
+    </article>
 
     <aside class="detail-side">
       <div class="profile">

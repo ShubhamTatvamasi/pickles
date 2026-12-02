@@ -3,8 +3,11 @@ import { NAV, SITE, url } from '../lib/site';
 import MobileNav from './MobileNav.svelte';
 import ThemeToggle from './ThemeToggle.astro';
 
-const path = Astro.url.pathname.replace(/^\/pickles/, '') || '/';
-const isActive = (href: string) => path === href || path.startsWith(href.replace(/\/$/, '') + '/');
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => {
+  const target = url(href);
+  return currentPath === target || currentPath.startsWith(target.replace(/\/$/, '') + '/');
+};
 ---
 
 <header class="site-header">
@@ -47,6 +50,14 @@ const isActive = (href: string) => path === href || path.startsWith(href.replace
     <MobileNav client:load nav={NAV.map((n) => ({ ...n, href: url(n.href) }))} current={Astro.url.pathname} />
   </div>
 </header>
+
+<noscript>
+  <nav class="noscript-nav container" aria-label="Mobile">
+    {NAV.map((item) => (
+      <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</noscript>
 
 <style>
   .site-header {
@@ -154,6 +165,19 @@ const isActive = (href: string) => path === href || path.startsWith(href.replace
     display: flex;
   }
 
+  .noscript-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.8rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .noscript-nav a {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
   @media (max-width: 560px) {
     .header-inner {
       gap: 1rem;
@@ -164,6 +188,10 @@ const isActive = (href: string) => path === href || path.startsWith(href.replace
   }
 
   @media (min-width: 940px) {
+    .noscript-nav {
+      display: none;
+    }
+
     .desktop-nav,
     .header-cta {
       display: flex;

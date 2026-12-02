@@ -79,7 +79,7 @@
     if (heat !== 'All') params.set('heat', heat);
     if (sort !== 'name') params.set('sort', sort);
     const suffix = params.toString();
-    history.replaceState(null, '', window.location.pathname + (suffix ? `?${suffix}` : ''));
+    history.replaceState(null, '', window.location.pathname + (suffix ? `?${suffix}` : '') + window.location.hash);
   }
 
   function clearAll() {
@@ -130,6 +130,7 @@
       <input
         id="atlas-search"
         type="search"
+        aria-label="Search pickles"
         placeholder="Search pickles, countries, ingredients…"
         bind:value={q}
         autocomplete="off"

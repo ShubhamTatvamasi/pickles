@@ -20,7 +20,7 @@ The project needed a name that works at `/pickles/`, reads well in a logo, and s
 
 ## Stack
 
-- **Astro 5** — static site generation, routing, SEO, sitemap, RSS
+- **Astro 7** — static site generation, routing, SEO, sitemap, RSS
 - **Svelte 5** — interactive islands (atlas filters, recipe filters, brine calculator, pickle matchmaker, mobile nav)
 - **TypeScript** — typed content models
 - **No UI framework** — a hand-written CSS design system in `src/styles/global.css`
@@ -43,13 +43,15 @@ The atlas covers East Asia, Southeast Asia, South Asia, the Middle East and Cauc
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/pickles/
-npm run build    # static output in dist/
-npm run preview  # preview the production build
-npm run check    # Astro + TypeScript checks
+npm run dev          # http://localhost:4321/pickles/
+npm run build        # static output in dist/
+npm run preview      # preview the production build
+npm test             # calculator unit tests
+npm run check        # Astro + TypeScript checks
+npm run check:links  # validate links, landmarks and JSON-LD in dist/ (build first)
 ```
 
-Node 22 or newer is recommended.
+Node 22.23.4 or newer is required (Node 24 or newer is recommended).
 
 ## Project structure
 
@@ -67,13 +69,14 @@ src/
   lib/site.ts        Site config, nav, URL helpers
   pages/             Routes
   styles/global.css  Design system
+scripts/             Generated-site validation
 public/              favicon, OG image, robots.txt
-.github/workflows/   GitHub Pages deployment
+.github/workflows/   CI + GitHub Pages deployment
 ```
 
 ## Deployment
 
-The workflow at `.github/workflows/deploy.yml` builds on every push to `main` and deploys the `dist/` folder with GitHub Pages.
+The workflow at `.github/workflows/deploy.yml` audits dependencies, type-checks, runs unit tests, builds and validates the generated site on pushes to `main` and pull requests. Successful `main` builds deploy the `dist/` folder with GitHub Pages.
 
 One-time setup in the repository:
 
@@ -91,7 +94,9 @@ site: 'https://shubhamtatvamasi.com',
 base: '/pickles',
 ```
 
-All internal links go through `url()` in `src/lib/site.ts`, so changing the base path is a one-line change. If the site moves to the domain root, set `base: '/'` and update `SITE.base` in `src/lib/site.ts`.
+All internal links go through `url()` in `src/lib/site.ts`. The URL helpers read Astro's `SITE` and `BASE_URL` environment values, so the config is the single source for the origin and base path. If the site moves to the domain root, set `base: '/'` and update the sitemap URL in `public/robots.txt`.
+
+Crawlers normally read robots.txt only at the origin root. Because this project's file is emitted at `/pickles/robots.txt`, the parent site's `https://shubhamtatvamasi.com/robots.txt` must also reference `https://shubhamtatvamasi.com/pickles/sitemap-index.xml`.
 
 ## Editing content
 
@@ -102,7 +107,7 @@ All internal links go through `url()` in `src/lib/site.ts`, so changing the base
 
 ## Content standards
 
-- Safety claims follow USDA, CDC, NCHFP and university extension guidance. Recipes state whether they are refrigerator pickles or shelf-stable.
+- Safety claims follow USDA, CDC, NCHFP and university extension guidance. Recipes state their storage requirements. Do not add shelf-stable or ambient-storage directions unless the complete ingredient ratios and process come from a specific research-based tested recipe, including its altitude table.
 - Historical claims are cross-checked where possible; contested claims are flagged in the text.
 - The flavour scales (heat 0–3, tang 1–5, crunch 1–3) are editorial judgments, not measurements.
 - Illustrations are original SVG, not stock images, so there are no image licensing dependencies.

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { calculateSaltBrine, calculateVinegarBrine } from '../lib/brine';
+
   let mode = $state<'salt' | 'vinegar'>('salt');
 
   // salt brine
@@ -13,22 +15,33 @@
   let sugar2 = $state(10);
   let acidity = $state(5);
 
-  const total = $derived(Math.max(0, Number(veg) || 0) + Math.max(0, Number(water) || 0));
-  const saltGrams = $derived(Math.round((total * (Number(saltPct) || 0)) / 100));
-  const saltTeaspoons = $derived((saltGrams / 6).toFixed(1));
+  const saltResult = $derived(calculateSaltBrine(veg, water, saltPct));
+  const total = $derived(saltResult.total);
+  const drySalting = $derived(saltResult.drySalting);
+  const saltGrams = $derived(saltResult.saltGrams);
+  const saltTeaspoons = $derived(saltResult.saltTeaspoons);
+  const saltInputsValid = $derived(saltResult.valid);
 
-  const vinTotal = $derived(Math.max(0, Number(vinegar) || 0) + Math.max(0, Number(water2) || 0));
-  const vinShare = $derived(vinTotal > 0 ? Math.round((Number(vinegar) / vinTotal) * 100) : 0);
-  const saltPct2 = $derived(vinTotal > 0 ? ((Number(salt2) / vinTotal) * 100).toFixed(1) : '0');
-  const sugarPct2 = $derived(vinTotal > 0 ? ((Number(sugar2) / vinTotal) * 100).toFixed(1) : '0');
-  const waterExceeds = $derived(Number(water2) > Number(vinegar));
+  const vinegarResult = $derived(calculateVinegarBrine(vinegar, water2, salt2, sugar2, acidity));
+  const vinTotal = $derived(vinegarResult.total);
+  const vinShare = $derived(vinegarResult.vinegarShare);
+  const saltPct2 = $derived(vinegarResult.saltPct);
+  const sugarPct2 = $derived(vinegarResult.sugarPct);
+  const brineAcidity = $derived(vinegarResult.brineAcidity);
+  const acidityAmount = $derived(vinegarResult.acidityAmount);
+  const waterExceeds = $derived(vinegarResult.waterExceeds);
+  const vinegarInputsValid = $derived(vinegarResult.valid);
 
   const saltNote = $derived(
-    saltPct < 2.5
-      ? 'Below the usual fermentation range. Only use with a tested recipe and keep it cool.'
-      : saltPct <= 4.5
-        ? 'A typical range for vegetable fermentation. Keep the vegetables submerged.'
-        : 'A strong brine, suited to cucumbers and slower ferments. Do not use for cabbage without a tested recipe.',
+    drySalting
+      ? saltPct <= 2.5
+        ? 'A typical dry-salting range for cabbage. Salt is calculated from vegetable weight; keep the cabbage submerged in its own brine.'
+        : 'Dry-salting rates vary by recipe. For kimchi, this can be an initial salting step rather than the final salt concentration; follow a tested recipe.'
+      : saltPct < 3
+        ? 'A light wet brine. Use only with a tested recipe and keep the vegetables submerged.'
+        : saltPct <= 5
+          ? 'A typical wet-brine range. Salt is calculated from water weight; keep the vegetables submerged.'
+          : 'A strong wet brine. Use the exact salt, water and process from a tested recipe rather than treating this calculation as a safety guarantee.',
   );
 
   function preset(name: 'kraut' | 'half' | 'dill' | 'kimchi') {
@@ -44,7 +57,7 @@
     } else if (name === 'dill') {
       veg = 1800;
       water = 2000;
-      saltPct = 5;
+      saltPct = 7.25;
     } else {
       veg = 2000;
       water = 0;
@@ -54,18 +67,16 @@
 </script>
 
 <div class="calc">
-  <div class="tabs" role="tablist" aria-label="Brine type">
+  <div class="tabs" role="group" aria-label="Brine type">
     <button
-      role="tab"
-      aria-selected={mode === 'salt'}
+      aria-pressed={mode === 'salt'}
       class:active={mode === 'salt'}
       onclick={() => (mode = 'salt')}
     >
       Salt brine
     </button>
     <button
-      role="tab"
-      aria-selected={mode === 'vinegar'}
+      aria-pressed={mode === 'vinegar'}
       class:active={mode === 'vinegar'}
       onclick={() => (mode = 'vinegar')}
     >
@@ -79,7 +90,7 @@
         <span class="label">Presets</span>
         <button onclick={() => preset('kraut')}>Sauerkraut 2%</button>
         <button onclick={() => preset('half')}>Half-sour 3.5%</button>
-        <button onclick={() => preset('dill')}>Dill 5%</button>
+        <button onclick={() => preset('dill')}>Dill 7.25%</button>
         <button onclick={() => preset('kimchi')}>Kimchi salt 5%</button>
       </div>
 
@@ -94,26 +105,32 @@
         </label>
         <label>
           <span>Salt target ({saltPct}%)</span>
-          <input type="range" min="1" max="8" step="0.1" bind:value={saltPct} />
+          <input type="range" min="1" max="8" step="0.05" bind:value={saltPct} />
         </label>
       </div>
 
-      <output class="result" aria-live="polite">
-        <div class="big">
-          <strong>{saltGrams}</strong>
-          <span>g salt</span>
-        </div>
-        <div class="result-meta">
-          <span>≈ {saltTeaspoons} tsp fine salt</span>
-          <span>Batch: {total.toLocaleString()} g</span>
-          <span>{saltPct}% of total weight</span>
-        </div>
-        <p class="note">{saltNote}</p>
-      </output>
+      {#if saltInputsValid}
+        <output class="result" aria-live="polite">
+          <div class="big">
+            <strong>{saltGrams}</strong>
+            <span>g salt</span>
+          </div>
+          <div class="result-meta">
+            <span>≈ {saltTeaspoons} tsp fine salt</span>
+            <span>Batch: {total.toLocaleString()} g</span>
+            <span>{saltPct}% of {drySalting ? 'vegetable' : 'water'} weight</span>
+          </div>
+          <p class="note">{saltNote}</p>
+        </output>
+      {:else}
+        <output class="result" aria-live="polite">
+          <p class="warn">Use non-negative weights with some produce or water, and salt from 1–8%.</p>
+        </output>
+      {/if}
 
       <p class="formula">
-        grams of salt = (vegetables + water) × salt % ÷ 100. For dry-salted cabbage or kimchi,
-        set water to 0 and use the vegetable weight.
+        Wet brine: grams of salt = water × salt % ÷ 100. Dry salting (water = 0): grams of
+        salt = vegetables × salt % ÷ 100. Follow the exact basis used by your tested recipe.
       </p>
     </div>
   {:else}
@@ -129,7 +146,7 @@
         </label>
         <label>
           <span>Vinegar acidity (%)</span>
-          <input type="number" min="0" max="10" step="0.5" bind:value={acidity} />
+          <input type="number" min="0.5" max="10" step="0.5" bind:value={acidity} />
         </label>
         <label>
           <span>Salt (g)</span>
@@ -141,36 +158,45 @@
         </label>
       </div>
 
-      <output class="result" aria-live="polite">
-        <div class="big">
-          <strong>{vinShare}%</strong>
-          <span>vinegar share</span>
-        </div>
-        <div class="result-meta">
-          <span>{vinTotal.toLocaleString()} ml total</span>
-          <span>Salt {saltPct2}%</span>
-          <span>Sugar {sugarPct2}%</span>
-          <span>Acidity {acidity}%</span>
-        </div>
-        {#if Number(acidity) < 5}
-          <p class="warn">This vinegar is below 5% acidity. Do not use it for shelf-stable pickling.</p>
-        {/if}
-        {#if waterExceeds}
+      {#if vinegarInputsValid}
+        <output class="result" aria-live="polite">
+          <div class="big">
+            <strong>{vinShare}%</strong>
+            <span>vinegar share</span>
+          </div>
+          <div class="result-meta">
+            <span>{vinTotal.toLocaleString()} ml total</span>
+            <span>Salt {saltPct2}%</span>
+            <span>Sugar {sugarPct2}%</span>
+            <span>Approx. brine acidity {brineAcidity.toFixed(1)}%</span>
+          </div>
+          {#if acidityAmount < 5}
+            <p class="warn">This vinegar is below 5% acidity. Do not use it for shelf-stable pickling.</p>
+          {/if}
+          {#if waterExceeds}
+            <p class="warn">
+              Water exceeds vinegar. Use this ratio only when a complete tested recipe supports
+              it, and keep the pickles refrigerated.
+            </p>
+          {:else}
+            <p class="note">
+              Equal or greater vinegar than water is common in refrigerator pickles. The complete
+              recipe—not this ratio alone—determines safety. Keep the jar refrigerated.
+            </p>
+          {/if}
+        </output>
+      {:else}
+        <output class="result" aria-live="polite">
           <p class="warn">
-            Water exceeds vinegar. This is only safe as a refrigerator pickle, and only if a
-            tested recipe supports the ratio.
+            Enter non-negative amounts, vinegar acidity from 0.5–10%, and some vinegar or water.
           </p>
-        {:else}
-          <p class="note">
-            Equal or greater vinegar than water is a common safe starting point for quick
-            pickles. Refrigerate unless you water-bath process.
-          </p>
-        {/if}
-      </output>
+        </output>
+      {/if}
 
       <p class="formula">
-        Vinegar share = vinegar ÷ (vinegar + water). Salt and sugar percentages are approximate,
-        based on volume. Always follow a tested recipe for shelf-stable canning.
+        Vinegar share = vinegar ÷ (vinegar + water). Approximate brine acidity = vinegar share ×
+        concentrate acidity; it excludes the produce and is not a canning-safety test. Salt and
+        sugar percentages are based on liquid volume. Always follow a tested canning recipe.
       </p>
     </div>
   {/if}

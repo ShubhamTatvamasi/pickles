@@ -46,7 +46,7 @@
     if (method !== 'All') params.set('method', method);
     if (difficulty !== 'All') params.set('difficulty', difficulty);
     const suffix = params.toString();
-    history.replaceState(null, '', window.location.pathname + (suffix ? `?${suffix}` : ''));
+    history.replaceState(null, '', window.location.pathname + (suffix ? `?${suffix}` : '') + window.location.hash);
   }
 
   function clearAll() {
@@ -77,6 +77,7 @@
       <input
         id="recipe-search"
         type="search"
+        aria-label="Search recipes"
         placeholder="Search recipes, cuisines, ingredients…"
         bind:value={q}
         autocomplete="off"

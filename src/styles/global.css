@@ -67,6 +67,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+:target {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -263,7 +267,12 @@ li {
 }
 
 .link-arrow::after {
-  content: '→';
+  content: '';
+  width: 0.65em;
+  height: 0.65em;
+  flex: none;
+  background: currentColor;
+  clip-path: polygon(0 40%, 55% 40%, 55% 10%, 100% 50%, 55% 90%, 55% 60%, 0 60%);
   transition: transform 0.2s var(--ease);
 }
 
@@ -529,6 +538,12 @@ a.card:hover,
   background: var(--paper-deep);
   padding: 0.15em 0.35em;
   border-radius: 2px;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .prose table {

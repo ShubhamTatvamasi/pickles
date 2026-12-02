@@ -5,7 +5,7 @@ import RecipeCard from '../../components/RecipeCard.astro';
 import RecipeFilter from '../../components/RecipeFilter.svelte';
 import Callout from '../../components/Callout.astro';
 import { allRecipes, featuredRecipes } from '../../data/recipes';
-import { url } from '../../lib/site';
+import { canonical, url } from '../../lib/site';
 
 const methods = [...new Set(allRecipes.map((r) => r.method))];
 const difficulties = ['Easy', 'Medium', 'Project'];
@@ -17,7 +17,16 @@ const items = allRecipes.map((r) => ({
   difficulty: r.difficulty,
   cuisine: r.cuisine,
   tags: r.tags,
-  search: [r.title, r.subtitle, r.cuisine, r.method, r.difficulty, r.intro, ...r.tags]
+  search: [
+    r.title,
+    r.subtitle,
+    r.cuisine,
+    r.method,
+    r.difficulty,
+    r.intro,
+    ...r.tags,
+    ...r.ingredients.flatMap((group) => [group.heading ?? '', ...group.items]),
+  ]
     .join(' ')
     .toLowerCase(),
 }));
@@ -31,7 +40,7 @@ const jsonld = {
     '@type': 'ListItem',
     position: i + 1,
     name: r.title,
-    url: `${Astro.site}${url(`/recipes/${r.slug}/`)}`,
+    url: canonical(`/recipes/${r.slug}/`),
   })),
 };
 ---
@@ -61,7 +70,7 @@ const jsonld = {
   <section class="section--tight section">
     <div class="container">
       <div class="safety-strip">
-        <div><span class="mono">01</span><p>Use vinegar labelled <strong>5% acidity</strong>. Do not dilute it.</p></div>
+        <div><span class="mono">01</span><p>Use vinegar labelled <strong>5% acidity</strong> when specified. Keep the recipe proportions.</p></div>
         <div><span class="mono">02</span><p>Fermented pickles need <strong>salt and submersion</strong>, not intuition.</p></div>
         <div><span class="mono">03</span><p>Refrigerator pickles are not shelf-stable. Keep them cold.</p></div>
       </div>
@@ -121,7 +130,7 @@ const jsonld = {
           </div>
           <div>
             <h3>Shelf life is a promise</h3>
-            <p>If a recipe says refrigerate, it is not shelf-stable. If it says water-bath, the jar can sit in a cupboard. Do not swap one for the other.</p>
+            <p>If a recipe says refrigerate, it is not shelf-stable. Only a complete tested canning recipe, with its processing and altitude instructions, belongs in a cupboard. Never add a water bath as a shortcut.</p>
           </div>
         </div>
       </div>

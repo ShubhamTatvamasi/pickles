@@ -96,8 +96,9 @@ const jsonld = {
             method is a scale.
           </p>
         </div>
-        <table>
-          <thead>
+        <div class="table-scroll" role="region" aria-label="Approximate salt weights by volume" tabindex="0">
+          <table>
+            <thead>
             <tr><th>Salt type</th><th>1 tsp</th><th>1 tbsp</th><th>1 cup</th></tr>
           </thead>
           <tbody>
@@ -105,7 +106,8 @@ const jsonld = {
               <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
         <p class="table-note">
           Based on typical supermarket densities. Brand, crystal size and humidity change the
           weight. When a recipe gives both volume and weight, trust the weight.
@@ -312,6 +314,10 @@ const jsonld = {
 
   .temp-card--ideal {
     background: var(--acid);
+    color: var(--on-acid);
+  }
+
+  .temp-card.temp-card--ideal p {
     color: var(--on-acid);
   }
 
